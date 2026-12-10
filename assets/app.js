@@ -703,7 +703,7 @@ const EN = {
       revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}}),{threshold:.02});
       reveals.filter(n=>!n.classList.contains('visible')).forEach(n=>revealObserver.observe(n));
       visibilityObserver=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('in-view',entry.isIntersecting)),{threshold:0});
-      [hero,...$$('.wave-art')].forEach(n=>visibilityObserver.observe(n));
+      [hero,...$('.wave-art,#work,#winter')].forEach(n=>visibilityObserver.observe(n));
     }else{reveals.forEach(n=>n.classList.add('visible'));}
     queue();
   }
