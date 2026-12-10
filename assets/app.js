@@ -2,8 +2,8 @@ const CONFIG = Object.freeze({
   proPrice: 9.99,
   currency: 'USD',
   buyUrl: 'https://t.me/Ik0na_tgc?direct',
-  freeUrl: 'https://t.me/Ik0na_tgc',
-  freeDirect: false,
+  freeUrl: 'https://t.me/Ik0na_tgc/238',
+  freeDirect: true,
   telegramUrl: 'https://t.me/Ik0na_tgc',
   art: {
     hero: 'assets/images/hero.webp',
@@ -71,7 +71,7 @@ const EN = {
   "Переключение ракурсов камеры": "Camera perspective switching",
   "Ускоренный запуск и исправление задержек кроссплея": "Faster startup and crossplay stutter fixes",
   "Авторское исправление quicksave": "My quicksave fix",
-  "Найти FREE в Telegram": "Get FREE on Telegram",
+  "Скачать FREE": "Download FREE",
   "Весь состав и настройки ↓": "Full catalog and settings ↓",
   "ПОЛНАЯ ЭКСПЕДИЦИЯ": "FULL EXPEDITION",
   "Иллюстрация PRO": "PRO edition artwork",
@@ -1930,7 +1930,7 @@ const EN = {
   const systemDark=matchMedia('(prefers-color-scheme: dark)');
   function applyTheme(value){value=['system','light','dark'].includes(value)?value:'system';root.dataset.theme=value;syncSegment(theme,value);setPref('peak-theme',value);const dark=value==='dark'||value==='system'&&systemDark.matches;$('meta[name="theme-color"]').content=dark?'#142c31':'#173b3b';}
   theme.addEventListener('change',()=>applyTheme(segmentValue(theme)));systemDark.addEventListener?.('change',()=>{if(segmentValue(theme)==='system')applyTheme('system');});applyTheme(getPref('peak-theme','system'));
-  function updatePrice(){let price=tr('Цена в Telegram');if(typeof CONFIG.proPrice==='number'&&Number.isFinite(CONFIG.proPrice)&&CONFIG.proPrice>=0){try{price=new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{style:'currency',currency:CONFIG.currency,maximumFractionDigits:2,minimumFractionDigits:0}).format(CONFIG.proPrice);}catch{price=String(CONFIG.proPrice);}}$$('[data-price]').forEach(el=>el.textContent=price);if(CONFIG.freeDirect)$$('[data-free-label]').forEach(a=>a.textContent=lang==='en'?'Download FREE ↗':'Скачать FREE ↗');}
+  function updatePrice(){let price=tr('Цена в Telegram');if(typeof CONFIG.proPrice==='number'&&Number.isFinite(CONFIG.proPrice)&&CONFIG.proPrice>=0){try{price=new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{style:'currency',currency:CONFIG.currency,maximumFractionDigits:2,minimumFractionDigits:0}).format(CONFIG.proPrice);}catch{price=String(CONFIG.proPrice);}}$$('[data-price]').forEach(el=>el.textContent=price);if(CONFIG.freeDirect)$$('[data-free-label]').forEach(a=>{const label=lang==='en'?'Download FREE ':'Скачать FREE ';if(a.firstChild?.nodeType===Node.TEXT_NODE)a.firstChild.data=label;else a.prepend(document.createTextNode(label));});}
   function applyLanguage(value){lang=value==='en'?'en':'ru';root.lang=lang;syncSegment(langSelect,lang);setPref('peak-lang',lang);for(const e of textEntries)e.node.data=lang==='en'?e.raw.replace(e.key,()=>EN[e.key]):e.raw;for(const e of attrEntries)e.el.setAttribute(e.attr,lang==='en'?getAttr(e.ru):e.ru);updatePrice();}
   function safeUrl(value) {try {const u = new URL(value, location.href); return ['http:','https:'].includes(u.protocol) ? u.href : null;} catch {return null;}}
   $$('[data-link]').forEach(a => {const url = safeUrl(CONFIG[a.dataset.link]); if(url) a.href = url;});
