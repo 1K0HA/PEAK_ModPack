@@ -1,7 +1,7 @@
 /* === НАСТРОЙКИ САЙТА: меняй цену, валюту и ссылки здесь === */
 const CONFIG = Object.freeze({
-  proPrice: null, // Число без символа валюты; null — «Цена в Telegram».
-  currency: 'KZT',
+  proPrice: 9.99, // Число без символа валюты; null — «Цена в Telegram».
+  currency: 'USD',
   buyUrl: 'https://t.me/Ik0na_tgc?direct',
   freeUrl: 'https://t.me/Ik0na_tgc',
   freeDirect: false,
