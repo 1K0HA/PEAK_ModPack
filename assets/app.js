@@ -2076,16 +2076,16 @@ const EN = {
     const hr=hero.getBoundingClientRect();
     hero.style.setProperty('--parallax',motion&&hr.bottom>0?Math.min(Math.max(y,0)*.085,32)+'px':'0px');
     if(motion){
-      for(const slot of depthArt){const r=slot.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const shift=Math.max(-1,Math.min(1,(innerHeight/2-r.top-r.height/2)/(innerHeight/2+r.height/2)));slot.style.setProperty('--art-depth',(shift*Math.min(10,r.height*.025)).toFixed(2)+'px');}}
+      for(const slot of depthArt){if(slot.closest('.pending,.entering'))continue;const r=slot.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const shift=Math.max(-1,Math.min(1,(innerHeight/2-r.top-r.height/2)/(innerHeight/2+r.height/2)));slot.style.setProperty('--art-depth',(shift*Math.min(10,r.height*.025)).toFixed(2)+'px');}}
       if(finePointer.matches&&heroPointer){hero.style.setProperty('--camera-x',(heroPointer.x*12).toFixed(2)+'px');hero.style.setProperty('--camera-y',(heroPointer.y*8).toFixed(2)+'px');}
-      if(finePointer.matches&&activeCard&&pointer){const r=activeCard.getBoundingClientRect();const x=Math.max(-1,Math.min(1,(pointer.x-r.left-r.width/2)/(r.width/2))),v=Math.max(-1,Math.min(1,(pointer.y-r.top-r.height/2)/(r.height/2)));activeCard.style.setProperty('--tilt-x',(-v*2.5).toFixed(2)+'deg');activeCard.style.setProperty('--tilt-y',(x*2.5).toFixed(2)+'deg');activeCard.style.setProperty('--lift','-4px');activeCard.classList.add('depth-active');}
+      if(finePointer.matches&&activeCard&&pointer&&!activeCard.matches('.pending,.entering')){const r=activeCard.getBoundingClientRect();const x=Math.max(-1,Math.min(1,(pointer.x-r.left-r.width/2)/(r.width/2))),v=Math.max(-1,Math.min(1,(pointer.y-r.top-r.height/2)/(r.height/2)));activeCard.style.setProperty('--tilt-x',(-v*2.5).toFixed(2)+'deg');activeCard.style.setProperty('--tilt-y',(x*2.5).toFixed(2)+'deg');activeCard.style.setProperty('--lift','-4px');activeCard.classList.add('depth-active');}
     }
   }
   function queue(){if(!queued){queued=true;requestAnimationFrame(scrollUpdate);}}
   hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!finePointer.matches||reduced.matches)return;const r=hero.getBoundingClientRect();heroPointer={x:(e.clientX-r.left-r.width/2)/(r.width/2),y:(e.clientY-r.top-r.height/2)/(r.height/2)};queue();},{passive:true});
   hero.addEventListener('pointerleave',()=>{heroPointer=null;resetHero();});
   depthCards.forEach(card=>{
-    card.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!finePointer.matches||reduced.matches||showcaseDialog.open)return;if(activeCard!==card){resetCard(activeCard);activeCard=card;}pointer={x:e.clientX,y:e.clientY};queue();},{passive:true});
+    card.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!finePointer.matches||reduced.matches||showcaseDialog.open||card.matches('.pending,.entering'))return;if(activeCard!==card){resetCard(activeCard);activeCard=card;}pointer={x:e.clientX,y:e.clientY};queue();},{passive:true});
     card.addEventListener('pointerleave',()=>{resetCard(card);if(activeCard===card){activeCard=null;pointer=null;}});
   });
   showcaseDialog.addEventListener('close',queue);
