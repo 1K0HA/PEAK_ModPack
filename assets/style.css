@@ -374,3 +374,4 @@ html.lightbox-open .depth-active{--tilt-x:0deg!important;--tilt-y:0deg!important
 .winter-mode p,.winter-feature p{margin:0;font-size:.94rem;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
 .winter-instructions p{max-width:85ch;margin:0}.winter-instructions .btn{margin-top:14px}
 @media(max-width:700px){.winter-modes,.winter-feature-grid{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}.winter-mode,.winter-feature{padding:13px}.winter-mode p,.winter-feature p{font-size:.88rem}.winter-compat{padding:14px}.winter-intro p:not(.eyebrow){font-size:.9rem;line-height:1.55}.winter-features>h3,.winter-instructions h3{margin-bottom:8px}}
+@media(min-width:1281px){.nav{gap:12px}.nav nav{gap:clamp(8px,.8vw,14px);font-size:.8rem}.nav nav a{white-space:nowrap}}
