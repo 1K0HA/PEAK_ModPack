@@ -433,3 +433,14 @@ main{overflow:clip}
 html.motion-paused .sun{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.motion .reveal.pending,.motion .reveal.entering{animation:none!important;opacity:1!important;transform:none!important;translate:none!important;pointer-events:auto}.motion .guide .mod[open]>.mod-body,.motion .hero.in-view .sun{animation:none!important}}
 html.edition-switching{overflow-anchor:none;scroll-behavior:auto!important}
+@media(max-width:700px){
+  .hero{--hero-mobile-height:clamp(300px,100vw,520px);--hero-mobile-blend:-8px}
+  .hero-scene{height:var(--hero-mobile-height)}
+  .hero-content{padding-bottom:calc(var(--hero-mobile-height) - var(--hero-mobile-blend))}
+  .hero-image img{object-position:82% 50%}
+  .hero .scene-shade,.hero .hero-image.has-art~.scene-shade,html[data-theme] .hero .hero-image.has-art~.scene-shade{background:linear-gradient(180deg,var(--hero-base) 0%,transparent 17%,transparent 90%,#193e3e18)}
+  .motion .hero-image{transform:translateY(clamp(-8px,var(--parallax,0px),8px)) scale(1.025)}
+  .hero::after{height:18px}
+}
+@media(max-width:700px) and (orientation:landscape) and (max-height:480px){.hero{--hero-mobile-height:clamp(220px,58vw,340px);--hero-mobile-blend:-8px}}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.motion .hero-image{transform:none!important}}
