@@ -406,14 +406,6 @@ main>.section:not(.faq)>.section-head,.dark-section>.wrap>.section-head{position
 .showcase[data-showcase]:has(button[data-slide="0"][aria-pressed=true]){--slide:0}.showcase[data-showcase]:has(button[data-slide="1"][aria-pressed=true]){--slide:1}
 .showcase-viewport{touch-action:pan-y}.showcase-controls button{touch-action:manipulation}.is-enhanced .showcase-track{width:100%;min-width:0}.is-enhanced .showcase-slide{width:100%;min-width:0}
 .edition .image-open,.winter .image-open{position:absolute;inset:0}
-main{overflow:clip}
-.motion .reveal{opacity:1;transform:none;transition-delay:0ms;--enter-x:0px;--enter-y:var(--reveal-travel-y,100vh)}
-.motion .reveal[data-enter=left]{--enter-x:calc(-1 * var(--reveal-travel-x,100vw));--enter-y:0px}.motion .reveal[data-enter=right]{--enter-x:var(--reveal-travel-x,100vw);--enter-y:0px}
-.motion .reveal.pending,.motion .reveal.entering{transition:none!important;translate:none!important;rotate:none!important;transform-origin:center}
-.motion .reveal.pending{opacity:0;transform:translate3d(var(--enter-x),var(--enter-y),0);pointer-events:none}
-.motion .reveal.entering{animation:peak-enter 1s cubic-bezier(.35,.05,.25,1) both;animation-delay:var(--reveal-delay,0ms);pointer-events:none}
-.motion .reveal:focus-within,.motion .reveal:target{animation:none!important;opacity:1!important;transform:none!important;translate:none!important;pointer-events:auto}
-@keyframes peak-enter{from{opacity:1;transform:translate3d(var(--enter-x),var(--enter-y),0)}to{opacity:1;transform:translate3d(0,0,0)}}
 .hero-mist::after{content:'';position:absolute;inset:8% -8%;pointer-events:none;background:linear-gradient(158deg,transparent 28%,#f3f8e60b 42%,#fff8dc27 48%,transparent 61%),radial-gradient(ellipse at 77% 35%,#ffe0a82b,transparent 34%);opacity:.4;transform:translate3d(-4%,2%,0)}
 .motion .hero.in-view .hero-mist::after{animation:wind-light 19s ease-in-out infinite alternate}
 @keyframes wind-light{0%{transform:translate3d(-4%,2%,0);opacity:.3}100%{transform:translate3d(5%,-2%,0);opacity:.68}}
@@ -421,10 +413,22 @@ main{overflow:clip}
 .motion #editions.in-view::after,.motion #compare.in-view::after{animation:terrain-light 14s ease-in-out infinite alternate}
 @keyframes terrain-light{from{opacity:.22}to{opacity:.58}}
 .final-cta{position:relative;isolation:isolate;overflow:hidden}.final-cta::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 76% 90%,#e6ac5d30,transparent 50%),radial-gradient(ellipse at 15% 25%,#8bc7c42b,transparent 45%);opacity:.6}.motion .final-cta.in-view::after{animation:camp-glow 8s ease-in-out infinite alternate}
-.motion .section-head.entering .eyebrow::after{animation:route-line .7s .15s cubic-bezier(.22,.8,.24,1) both;transform-origin:left}@keyframes route-line{from{transform:scaleX(.15);opacity:.1}to{transform:scaleX(1);opacity:.45}}
+@keyframes route-line{from{transform:scaleX(.15);opacity:.1}to{transform:scaleX(1);opacity:.45}}
 @media(hover:hover) and (pointer:fine){.guide .key-item,.guide .change,.faq details{transition:border-color .2s,box-shadow .2s}.guide .key-item:hover,.guide .change:hover,.faq details:hover{border-color:var(--sea);box-shadow:0 6px 18px var(--terrain-shadow)}}
-@media(max-width:700px){ .motion .reveal.entering{animation-duration:.9s;animation-delay:0ms}.motion #editions.in-view::after,.motion #compare.in-view::after,.motion .final-cta.in-view::after,.motion .hero.in-view .hero-mist::after{animation:none}}
+@media(max-width:700px){.motion #editions.in-view::after,.motion #compare.in-view::after,.motion .final-cta.in-view::after,.motion .hero.in-view .hero-mist::after{animation:none}}
 html.motion-paused .hero-mist,html.motion-paused .hero-mist::after,html.motion-paused #work::after,html.motion-paused #winter::before,html.motion-paused #editions::after,html.motion-paused #compare::after,html.motion-paused .final-cta::after,html.motion-paused .wave-art svg path:first-child{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.motion .reveal.entering{animation:none!important;opacity:1!important;translate:none!important}.hero-mist::after,.motion #editions.in-view::after,.motion #compare.in-view::after,.motion .final-cta.in-view::after{animation:none!important}}
-
-@media(prefers-reduced-motion:reduce){.motion .reveal.pending,.motion .reveal.entering{animation:none!important;opacity:1!important;transform:none!important;translate:none!important;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){.hero-mist::after,.motion #editions.in-view::after,.motion #compare.in-view::after,.motion .final-cta.in-view::after{animation:none!important}}
+main{overflow:clip}
+.motion .reveal{opacity:1;transform:none;transition-delay:0ms}
+.motion .reveal.pending,.motion .reveal.entering{transition:none!important;translate:none!important;rotate:none!important;transform-origin:center;pointer-events:none}
+.motion .reveal.pending{opacity:0;transform:translate3d(var(--entry-x,0px),var(--entry-y,0px),0)}
+.motion .reveal:focus-within,.motion .reveal:target{opacity:1!important;transform:none!important;translate:none!important;pointer-events:auto}
+.motion .footer{overflow:clip}
+.motion .section-head.entering>.eyebrow::after{animation:route-line .9s .15s cubic-bezier(.22,.8,.24,1) both;transform-origin:left}
+.motion .guide .mod[open]:not(.is-closing)>.mod-body{animation:field-unfold .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes field-unfold{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.motion .progress::after{content:'';position:absolute;right:0;top:0;height:100%;width:18px;border-radius:99px;background:#fff8ce;box-shadow:0 0 10px #f8d28f;pointer-events:none}
+.motion .hero.in-view .sun{animation:peak-sun 14s ease-in-out infinite alternate}
+@keyframes peak-sun{from{transform:translate3d(0,0,0);opacity:.88}to{transform:translate3d(8px,-6px,0);opacity:1}}
+html.motion-paused .sun{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.motion .reveal.pending,.motion .reveal.entering{animation:none!important;opacity:1!important;transform:none!important;translate:none!important;pointer-events:auto}.motion .guide .mod[open]>.mod-body,.motion .hero.in-view .sun{animation:none!important}}
