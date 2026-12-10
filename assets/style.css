@@ -373,3 +373,17 @@ html.lightbox-open .depth-active{--tilt-x:0deg!important;--tilt-y:0deg!important
 }
 @media(prefers-reduced-motion:reduce){.menu-icon path{transition:none!important}}
 @media(min-width:701px) and (max-width:1280px){.nav{flex-wrap:wrap}}
+
+/* v0.4.6 — winter feature and compatibility layout */
+.winter-inner{gap:clamp(18px,3vw,34px)}
+.winter-intro,.winter-compat,.winter-features,.winter-instructions{min-width:0;grid-column:1/-1}
+.winter-intro{max-width:900px}.winter-intro p:not(.eyebrow){max-width:85ch}
+.winter-compat h3,.winter-features>h3,.winter-instructions h3{font-size:clamp(1.15rem,2.2vw,1.65rem);margin:0 0 10px;line-height:1.25}
+.winter-modes,.winter-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.winter-mode,.winter-feature{position:relative;min-width:0;border:1px solid var(--line);background:var(--white);border-radius:12px;padding:18px}
+.winter-mode{border-left:3px solid #759a83}.winter-mode.is-on{border-left-color:#ed8d5c}
+.winter-mode-state{display:inline-block;font:700 .75rem/1.2 system-ui;letter-spacing:.1em;margin-bottom:8px;color:var(--muted)}
+.winter-mode h3,.winter-feature h3{font-size:1.05rem;line-height:1.3;margin:0 0 8px;color:var(--ink)}
+.winter-mode p,.winter-feature p{margin:0;font-size:.94rem;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+.winter-instructions p{max-width:85ch;margin:0}.winter-instructions .btn{margin-top:14px}
+@media(max-width:700px){.winter-modes,.winter-feature-grid{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}.winter-mode,.winter-feature{padding:13px}.winter-mode p,.winter-feature p{font-size:.88rem}.winter-compat{padding:14px}.winter-intro p:not(.eyebrow){font-size:.9rem;line-height:1.55}.winter-features>h3,.winter-instructions h3{margin-bottom:8px}}
