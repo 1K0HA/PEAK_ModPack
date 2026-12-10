@@ -1,24 +1,21 @@
-/* === НАСТРОЙКИ САЙТА: меняй цену, валюту и ссылки здесь === */
 const CONFIG = Object.freeze({
-  proPrice: 9.99, // Число без символа валюты; null — «Цена в Telegram».
+  proPrice: 9.99,
   currency: 'USD',
   buyUrl: 'https://t.me/Ik0na_tgc?direct',
   freeUrl: 'https://t.me/Ik0na_tgc',
   freeDirect: false,
   telegramUrl: 'https://t.me/Ik0na_tgc',
-  // Иллюстрации и оформленные превью интерфейсов.
   art: {
-    hero: 'assets/images/hero.webp', // assets/images/hero.webp
-    free: 'assets/images/free.webp', // assets/images/free.webp
-    pro: 'assets/images/pro.webp', // assets/images/pro.webp
-    winter: 'assets/images/winter.webp', // assets/images/winter.webp
+    hero: 'assets/images/hero.webp',
+    free: 'assets/images/free.webp',
+    pro: 'assets/images/pro.webp',
+    winter: 'assets/images/winter.webp',
     utility: 'assets/images/utility-panel.webp',
     utilityRoom: 'assets/images/utility-room.webp',
     itemGuide: 'assets/images/item-guide.webp',
-    localization: null, // assets/images/localization.webp
+    localization: null,
   }
 });
-// Exact RU -> ENG translations; original technical text is preserved.
 const EN = {
   "Item Guide — каталог предметов": "Item Guide — item catalog",
   "Utility Panel — расширенная комната": "Utility Panel — expanded lobby",
@@ -602,7 +599,6 @@ const EN = {
   $$('[data-link]').forEach(a => {const url = safeUrl(CONFIG[a.dataset.link]); if(url) a.href = url;});
   $$('[data-art]').forEach(slot=>{const path=CONFIG.art[slot.dataset.art];if(!path)return;let img=$('img',slot);if(!img){img=document.createElement('img');img.alt=slot.getAttribute('aria-label')||'';img.decoding='async';img.loading=slot.dataset.art==='hero'?'eager':'lazy';slot.append(img);}img.addEventListener('load',()=>{slot.classList.add('has-art');const label=$('.feature-emblem',slot);if(label)label.hidden=true;});img.addEventListener('error',()=>{img.remove();slot.classList.remove('has-art');const label=$('.feature-emblem',slot);if(label)label.hidden=false;});if(img.getAttribute('src')!==path)img.src=path;});
 
-  // Showcase: user-controlled slider, no autoplay. Keep both images accessible without JS.
   $$('[data-showcase]').forEach(gallery=>{
     const buttons=$$('[data-slide]',gallery),slides=$$('.showcase-slide',gallery);
     gallery.classList.add('is-enhanced');
@@ -615,7 +611,6 @@ const EN = {
     buttons.forEach((button,i)=>{button.addEventListener('click',()=>select(i));button.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();select(e.key==='Home'?0:e.key==='End'?slides.length-1:i+(e.key==='ArrowLeft'?-1:1),true);}});});
     select(0);
   });
-  // Click/tap anywhere on an artwork; native dialog provides focus trapping and Escape.
   const showcaseDialog=$('#showcase-dialog');let showcaseTrigger;
   const preview=$('img',showcaseDialog), previewTitle=$('#showcase-dialog-title'), previewCaption=$('.showcase-caption',showcaseDialog);
   $$('[data-showcase-open]').forEach(link=>{
@@ -640,7 +635,6 @@ const EN = {
   document.addEventListener('pointerdown',e=>{if(navButton.getAttribute('aria-expanded')==='true'&&!e.target.closest('.nav'))closeNav();},{passive:true});
   matchMedia('(max-width: 700px)').addEventListener?.('change',closeNav);
   matchMedia('(max-width: 1280px)').addEventListener?.('change',closeNav);
-  // Native details remain usable without JS. Animate actual height in both directions.
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const disclosures=new Map();
   const active=new Set();
@@ -654,11 +648,9 @@ const EN = {
     const previous=disclosures.get(d);
     if(previous?.target===open&&animate)return;
     if(!previous&&d.open===open)return;
-    // Resolve an animating ancestor before interacting with a nested disclosure.
     for(let parent=d.parentElement?.closest('details');parent;parent=parent.parentElement?.closest('details')){
       if(disclosures.has(parent))finishDisclosure(parent);
     }
-    // A closing outer panel must not leave hidden descendant animations running.
     if(!open)for(const child of [...active])if(child!==d&&d.contains(child))finishDisclosure(child);
     const from=d.getBoundingClientRect().height;
     if(previous){previous.animation?.cancel();disclosures.delete(d);active.delete(d);}
@@ -695,7 +687,6 @@ const EN = {
   function revealHash(hash){let id;try{id=decodeURIComponent(hash.slice(1));}catch{return;}const target=document.getElementById(id);if(!target)return;const panel=target.closest('[data-panel]');if(panel){selectEdition(panel.dataset.panel,{reset:true});for(let p=target;p;p=p.parentElement){if(p.tagName==='DETAILS')setDisclosure(p,true,false);}}requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
   document.addEventListener('click',e=>{const anchor=e.target.closest('a[href^="#"]');if(anchor){const hash=anchor.getAttribute('href');if(hash.length>1){e.preventDefault();if(location.hash!==hash)history.pushState(null,'',hash);revealHash(hash);}}const b=e.target.closest('button[data-copy]');if(b){const value=b.dataset.copy;const previous=b.textContent;const fallback=()=>{const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();let ok=false;try{ok=document.execCommand('copy');}catch{}field.remove();return ok;};(async()=>{let ok=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(value);ok=true;}else ok=fallback();}catch{ok=fallback();}b.textContent=ok?(lang==='en'?'Copied':'Скопировано'):(lang==='en'?'Copy failed':'Не удалось');setTimeout(()=>b.textContent=previous,1500);})();}});
   addEventListener('hashchange',()=>revealHash(location.hash));if(location.hash)revealHash(location.hash);
-  // Depth motion: one rAF for scroll and pointer work, no permanent JS animation loop.
   const reduced=reducedMotion, finePointer=matchMedia('(hover: hover) and (pointer: fine)');
   const hero=$('.hero'),progress=$('.progress');
   const reveals=$$('.reveal'), depthArt=$$('.edition .art-slot.has-art,.winter .art-slot.has-art');
@@ -716,7 +707,6 @@ const EN = {
     }else{reveals.forEach(n=>n.classList.add('visible'));}
     queue();
   }
-  // Never hide focused content, including internal anchor destinations.
   document.addEventListener('focusin',e=>e.target.closest('.reveal')?.classList.add('visible'));
   function scrollUpdate(){
     queued=false;const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
