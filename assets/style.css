@@ -406,10 +406,13 @@ main>.section:not(.faq)>.section-head,.dark-section>.wrap>.section-head{position
 .showcase[data-showcase]:has(button[data-slide="0"][aria-pressed=true]){--slide:0}.showcase[data-showcase]:has(button[data-slide="1"][aria-pressed=true]){--slide:1}
 .showcase-viewport{touch-action:pan-y}.showcase-controls button{touch-action:manipulation}.is-enhanced .showcase-track{width:100%;min-width:0}.is-enhanced .showcase-slide{width:100%;min-width:0}
 .edition .image-open,.winter .image-open{position:absolute;inset:0}
-.motion .reveal{opacity:1;transform:none;transition-delay:0ms}.motion .reveal.entering{--enter-x:0px;--enter-y:22px;animation:peak-enter 1s cubic-bezier(.22,.8,.24,1) both;animation-delay:var(--reveal-delay,0ms)}
-.motion .reveal.entering[data-enter=left]{--enter-x:-30px;--enter-y:8px}.motion .reveal.entering[data-enter=right]{--enter-x:30px;--enter-y:8px}
-.motion .reveal:focus-within,.motion .reveal:target{animation:none!important;opacity:1!important}
-@keyframes peak-enter{from{opacity:.35;translate:var(--enter-x) var(--enter-y)}to{opacity:1;translate:0 0}}
+main{overflow:clip}
+.motion .reveal{opacity:1;transform:none;transition-delay:0ms;--enter-x:0px;--enter-y:var(--reveal-travel-y,100vh)}
+.motion .reveal[data-enter=left]{--enter-x:calc(-1 * var(--reveal-travel-x,100vw));--enter-y:0px}.motion .reveal[data-enter=right]{--enter-x:var(--reveal-travel-x,100vw);--enter-y:0px}
+.motion .reveal.pending{opacity:0;translate:var(--enter-x) var(--enter-y);pointer-events:none;transition:none}
+.motion .reveal.entering{animation:peak-enter 1s cubic-bezier(.22,.8,.24,1) both;animation-delay:var(--reveal-delay,0ms)}
+.motion .reveal:focus-within,.motion .reveal:target{animation:none!important;opacity:1!important;translate:none!important;pointer-events:auto}
+@keyframes peak-enter{from{opacity:1;translate:var(--enter-x) var(--enter-y)}to{opacity:1;translate:0 0}}
 .hero-mist::after{content:'';position:absolute;inset:8% -8%;pointer-events:none;background:linear-gradient(158deg,transparent 28%,#f3f8e60b 42%,#fff8dc27 48%,transparent 61%),radial-gradient(ellipse at 77% 35%,#ffe0a82b,transparent 34%);opacity:.4;transform:translate3d(-4%,2%,0)}
 .motion .hero.in-view .hero-mist::after{animation:wind-light 19s ease-in-out infinite alternate}
 @keyframes wind-light{0%{transform:translate3d(-4%,2%,0);opacity:.3}100%{transform:translate3d(5%,-2%,0);opacity:.68}}
@@ -419,6 +422,8 @@ main>.section:not(.faq)>.section-head,.dark-section>.wrap>.section-head{position
 .final-cta{position:relative;isolation:isolate;overflow:hidden}.final-cta::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 76% 90%,#e6ac5d30,transparent 50%),radial-gradient(ellipse at 15% 25%,#8bc7c42b,transparent 45%);opacity:.6}.motion .final-cta.in-view::after{animation:camp-glow 8s ease-in-out infinite alternate}
 .motion .section-head.entering .eyebrow::after{animation:route-line .7s .15s cubic-bezier(.22,.8,.24,1) both;transform-origin:left}@keyframes route-line{from{transform:scaleX(.15);opacity:.1}to{transform:scaleX(1);opacity:.45}}
 @media(hover:hover) and (pointer:fine){.guide .key-item,.guide .change,.faq details{transition:border-color .2s,box-shadow .2s}.guide .key-item:hover,.guide .change:hover,.faq details:hover{border-color:var(--sea);box-shadow:0 6px 18px var(--terrain-shadow)}}
-@media(max-width:700px){.motion .reveal.entering{--enter-x:0px;--enter-y:16px;animation-duration:.75s;animation-delay:0ms}.motion .reveal.entering[data-enter=left]{--enter-x:-18px;--enter-y:6px}.motion .reveal.entering[data-enter=right]{--enter-x:18px;--enter-y:6px}.motion #editions.in-view::after,.motion #compare.in-view::after,.motion .final-cta.in-view::after,.motion .hero.in-view .hero-mist::after{animation:none}}
+@media(max-width:700px){ .motion .reveal.entering{animation-duration:.75s;animation-delay:0ms}.motion #editions.in-view::after,.motion #compare.in-view::after,.motion .final-cta.in-view::after,.motion .hero.in-view .hero-mist::after{animation:none}}
 html.motion-paused .hero-mist,html.motion-paused .hero-mist::after,html.motion-paused #work::after,html.motion-paused #winter::before,html.motion-paused #editions::after,html.motion-paused #compare::after,html.motion-paused .final-cta::after,html.motion-paused .wave-art svg path:first-child{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.motion .reveal.entering{animation:none!important;opacity:1!important;translate:none!important}.hero-mist::after,.motion #editions.in-view::after,.motion #compare.in-view::after,.motion .final-cta.in-view::after{animation:none!important}}
+
+@media(prefers-reduced-motion:reduce){.motion .reveal.pending{opacity:1!important;translate:none!important;pointer-events:auto}}
