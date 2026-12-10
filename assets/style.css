@@ -432,3 +432,4 @@ main{overflow:clip}
 @keyframes peak-sun{from{transform:translate3d(0,0,0);opacity:.88}to{transform:translate3d(8px,-6px,0);opacity:1}}
 html.motion-paused .sun{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.motion .reveal.pending,.motion .reveal.entering{animation:none!important;opacity:1!important;transform:none!important;translate:none!important;pointer-events:auto}.motion .guide .mod[open]>.mod-body,.motion .hero.in-view .sun{animation:none!important}}
+html.edition-switching{overflow-anchor:none;scroll-behavior:auto!important}
