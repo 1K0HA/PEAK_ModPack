@@ -10,8 +10,8 @@
 details.is-animating{overflow:hidden;box-sizing:border-box;overflow-anchor:none}
 details:not(.mod)>summary{position:relative;list-style:none;padding-inline-end:2.15rem;cursor:pointer}
 details:not(.mod)>summary::-webkit-details-marker{display:none}
-details:not(.mod)>summary::after{content:"";position:absolute;inset-inline-end:.8rem;top:50%;width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);transition:transform 260ms cubic-bezier(.22,.8,.24,1);opacity:.8;pointer-events:none}
-details:not(.mod)[open]:not(.is-closing)>summary::after{transform:translateY(-25%) rotate(225deg)}
+details:not(.mod):not(.ticket-fold)>summary::after{content:"";position:absolute;inset-inline-end:.8rem;top:50%;width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);transition:transform 260ms cubic-bezier(.22,.8,.24,1);opacity:.8;pointer-events:none}
+details:not(.mod):not(.ticket-fold)[open]:not(.is-closing)>summary::after{transform:translateY(-25%) rotate(225deg)}
 .guide .mod>summary .chevron{transition:transform 260ms cubic-bezier(.22,.8,.24,1)}
 .guide .mod>summary .chevron::before{content:"";display:block;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);border-radius:1px}
 
