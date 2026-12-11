@@ -512,3 +512,12 @@ h2{font-size:clamp(2.25rem,5.4vw,4.9rem);line-height:1.1}h3{font-weight:750}
 /* v0.6.1: transparent original modpack emblem */
 .logo .brand-icon{display:block;width:48px;height:48px;flex:none;object-fit:contain;filter:drop-shadow(0 1px 2px #0003)}
 @media(max-width:700px){.logo .brand-icon{width:36px;height:36px}}
+
+/* v0.6.2: align the full-width change cards with their content. */
+.guide .changes-list{grid-template-columns:minmax(0,1fr)}
+.guide .changes-list>.change{min-width:0;align-items:flex-start}
+.guide .changes-list>.change>div{flex:1 1 0%;min-width:0;max-width:100%}
+.guide .changes-list>.change>div>p,.guide .changes-list .change-detail>p{max-width:none;overflow-wrap:anywhere}
+.guide .changes-list .change-detail,.guide .changes-list .change-detail>summary{width:100%;min-width:0;max-width:none}
+.guide .changes-list .change-detail>summary{display:block;padding-block:5px;padding-inline-end:2.15rem;color:var(--accent-link);border-radius:4px}
+.guide .changes-list .change-detail>summary:focus-visible{outline-offset:2px}
