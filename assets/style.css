@@ -521,3 +521,7 @@ h2{font-size:clamp(2.25rem,5.4vw,4.9rem);line-height:1.1}h3{font-weight:750}
 .guide .changes-list .change-detail,.guide .changes-list .change-detail>summary{width:100%;min-width:0;max-width:none}
 .guide .changes-list .change-detail>summary{display:block;padding-block:5px;padding-inline-end:2.15rem;color:var(--accent-link);border-radius:4px}
 .guide .changes-list .change-detail>summary:focus-visible{outline-offset:2px}
+
+/* v0.6.3: readable, centered editorial column for My modifications. */
+.guide #pro-my-work{width:100%;max-width:900px;margin-inline:auto;min-width:0}
+.guide #pro-my-work>.changes-list{width:100%;min-width:0}
