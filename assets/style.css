@@ -525,3 +525,8 @@ h2{font-size:clamp(2.25rem,5.4vw,4.9rem);line-height:1.1}h3{font-weight:750}
 /* v0.6.3: readable, centered editorial column for My modifications. */
 .guide #pro-my-work{width:100%;max-width:900px;margin-inline:auto;min-width:0}
 .guide #pro-my-work>.changes-list{width:100%;min-width:0}
+
+/* v0.6.4: the entire disclosure surface is interactive, not just the summary. */
+.is-enhanced details,.is-enhanced .guide .changes-list>.change{cursor:pointer}
+.is-enhanced details :is(input,textarea,[contenteditable]:not([contenteditable="false"])),.is-enhanced .guide .changes-list>.change :is(input,textarea,[contenteditable]:not([contenteditable="false"])){cursor:text}
+.is-enhanced details :is(a,button,select,label),.is-enhanced .guide .changes-list>.change :is(a,button,select,label){cursor:pointer}

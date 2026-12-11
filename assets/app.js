@@ -2028,12 +2028,24 @@ const EN = {
     const state={animation,target:open};disclosures.set(d,state);active.add(d);
     animation.onfinish=()=>{if(disclosures.get(d)===state)finishDisclosure(d);};
   }
-  document.addEventListener('click',e=>{
-    const summary=e.target.closest('summary');
-    if(!summary||e.defaultPrevented||e.target.closest('a,button,input,select,textarea'))return;
-    const d=summary.parentElement;if(d?.tagName!=='DETAILS')return;
-    e.preventDefault();setDisclosure(d,!(disclosures.get(d)?.target??d.open));
-  });
+  function handleDisclosureClick(e){
+    if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    const target=e.target instanceof Element?e.target:e.target?.parentElement;
+    if(!target||target.closest('a,button,input,select,textarea,label,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="link"],[role="checkbox"],[role="switch"],[data-copy]'))return;
+    const surface=target.closest('details,.changes-list>.change');
+    if(!surface)return;
+    const d=surface.tagName==='DETAILS'?surface:surface.querySelector(':scope > div > details.change-detail');
+    if(!d)return;
+    const summary=d.querySelector(':scope > summary');
+    if(!summary)return;
+    const selection=window.getSelection();
+    if(selection&&!selection.isCollapsed&&selection.rangeCount&&selection.getRangeAt(0).intersectsNode(surface))return;
+    const open=!(disclosures.get(d)?.target??d.open);
+    e.preventDefault();
+    if(!open&&d.contains(document.activeElement)&&!summary.contains(document.activeElement))summary.focus({preventScroll:true});
+    setDisclosure(d,open);
+  }
+  document.addEventListener('click',handleDisclosureClick);
   reducedMotion.addEventListener?.('change',()=>{if(reducedMotion.matches)for(const d of [...active])finishDisclosure(d);});
   let edition='pro';const search=$('#search'),category=$('#category'),count=$('#result-count'),empty=$('#catalog-empty');
   const normalize=value=>String(value||'').toLocaleLowerCase('ru').replaceAll('ё','е').replace(/\s+/g,' ');
