@@ -17,6 +17,21 @@ const CONFIG = Object.freeze({
   }
 });
 const EN = {
+  "Детали рейса FREE": "FREE flight details",
+  "Детали рейса PRO": "PRO flight details",
+  "Рейс": "Flight",
+  "Выход": "Gate",
+  "Получение": "Access",
+  "Вершина": "Summit",
+  "Скачать в Telegram": "Download on Telegram",
+  "Личные сообщения": "Direct messages",
+  "Бесплатно без ограничений по времени": "Free with no time limit",
+  "Расширенные авторские инструменты": "Extended original tools",
+  "Совместимость с ванильной игрой при выключенной зиме": "Vanilla compatibility with winter mode off",
+  "Талон экспедиции": "Expedition pass",
+  "Путь к вершине": "Route to the summit",
+  "Берег": "Shore",
+  "Сравнить маршруты": "Compare routes",
   "Item Guide — каталог предметов": "Item Guide — item catalog",
   "Utility Panel — расширенная комната": "Utility Panel — expanded lobby",
   "Utility Panel — быстрые действия": "Utility Panel — quick actions",

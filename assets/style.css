@@ -463,3 +463,48 @@ h2{font-size:clamp(2.25rem,5.4vw,4.9rem);line-height:1.1}h3{font-weight:750}
 .guide a,.text-link,.guide .mod-card a,html[data-theme] .guide a{color:var(--accent-link)}.guide .tag.custom{background:var(--ticket-orange);color:var(--ticket-on-orange)}.guide .section-num,.guide .mod-number,.guide .change-index{background:var(--ticket-blue);color:var(--ticket-on-blue)}.guide .field-note,.guide .key-tip,.guide .preset-advice,.guide .note.green{background:var(--surface2);color:var(--ink);border-color:var(--sea)}.winter-mode.is-off{border-left-color:var(--ticket-positive)}.winter-mode.is-on{border-left-color:var(--ticket-orange)}
 @media(max-width:700px){.hero h1,html[data-theme] .hero h1,html[lang=en] .hero h1{font-size:clamp(2.85rem,12vw,5.4rem);line-height:1.04;letter-spacing:-.045em}.hero .eyebrow,.hero-meta{font-size:.75rem}.nav-cta{font-size:.75rem}.ticket-top{font-size:.75rem;letter-spacing:.035em}.comparison th,.comparison td{font-size:.8rem;line-height:1.45}.fineprint,.footer{font-size:.85rem}.segment-face{font-size:.75rem}.edition h3{font-size:clamp(2.8rem,12vw,4.5rem)}}
 @media(max-width:365px){.nav-cta{font-size:.68rem}.ticket-top::after{width:24px}.hero h1,html[data-theme] .hero h1,html[lang=en] .hero h1{font-size:clamp(2.65rem,11.8vw,4rem)}}
+
+/* v0.6.0: boarding pass stubs and locally authored mascot */
+.hero .bingbong-watermark{position:absolute;right:clamp(16px,5vw,70px);top:clamp(12px,5vw,65px);width:clamp(115px,21vw,310px);aspect-ratio:1;background:url("images/bingbong.svg") center/contain no-repeat;opacity:.34;pointer-events:none;z-index:1}
+.boarding-route{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,30%);min-height:175px;overflow:hidden;border:1px solid var(--line);border-left:6px solid var(--ticket-orange);border-radius:14px;margin:0 0 22px;background:var(--white);box-shadow:0 5px 0 var(--ticket-shadow)}
+.boarding-route-copy{min-width:0;padding:20px;display:grid;align-content:center;gap:8px}
+.boarding-kicker{font-size:.77rem;font-weight:750;letter-spacing:.08em;color:var(--accent-link)}
+.boarding-route h3{font-size:clamp(1.4rem,3vw,2.2rem);color:var(--ink);line-height:1.15}
+.boarding-track{display:flex;align-items:center;color:var(--ticket-code);gap:7px;max-width:400px}
+.boarding-track>span{height:2px;flex:1;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 11px)}
+.boarding-track svg{width:25px;height:25px;flex:none;transform:rotate(-12deg)}
+.boarding-stations{display:flex;justify-content:space-between;gap:10px;max-width:400px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.boarding-route-link{justify-self:start;color:var(--accent-link);text-decoration:underline;text-underline-offset:4px;font-weight:700;font-size:.875rem}
+.boarding-route-art{position:relative;display:grid;place-items:end end;padding:10px;border-left:2px dashed var(--line);background:linear-gradient(145deg,var(--surface2),var(--white))}
+.boarding-route-art::before{content:"";position:absolute;inset:6px 10px 20px;background:url("images/bingbong.svg") center/contain no-repeat;opacity:.9;pointer-events:none}
+.boarding-route-art>span{position:relative;font:700 .72rem/1.4 Consolas,monospace;color:var(--muted)}
+.editions{align-items:start}
+.ticket-fold{--fold-accent:var(--ticket-blue);--fold-on:var(--ticket-on-blue);margin:0 0 18px;border:1px solid var(--line);border-top:2px dashed var(--fold-accent);border-radius:10px;background:var(--surface2);color:var(--ink);overflow:hidden;position:relative}
+.pro .ticket-fold{--fold-accent:var(--ticket-orange);--fold-on:var(--ticket-on-orange)}
+.ticket-fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:15px 14px;min-height:64px;color:var(--ink)}
+.ticket-fold>summary::-webkit-details-marker{display:none}
+.ticket-fold>summary:focus-visible{outline-offset:-4px}
+.ticket-fold-label{display:grid;gap:5px;min-width:0}
+.ticket-fold-label small{font-size:.75rem;font-weight:750;letter-spacing:.06em;color:var(--accent-link)}
+.ticket-fold-label strong{font-size:1rem;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.ticket-chevron{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--fold-accent);color:var(--fold-on)}
+.ticket-chevron::before{content:"";width:9px;height:9px;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .24s cubic-bezier(.22,.8,.24,1)}
+.ticket-fold[open]:not(.is-closing) .ticket-chevron::before{transform:translateY(2px) rotate(225deg)}
+.ticket-fold-body{padding:15px 14px;border-top:1px dashed var(--line);background:var(--white)}
+.ticket-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.ticket-fields>div{min-width:0;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--surface2)}
+.ticket-fields dt{font-size:.78rem;font-weight:650;color:var(--muted)}
+.ticket-fields dd{margin:3px 0 0;font-size:.95rem;line-height:1.35;font-weight:750;overflow-wrap:anywhere;color:var(--ink)}
+.ticket-note{font-size:.875rem;line-height:1.5;color:var(--muted);margin:8px 0}
+.ticket-note::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:8px;background:var(--fold-accent);vertical-align:.12em}
+.ticket-stub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;border-top:2px dashed var(--line);margin-top:14px;padding-top:13px}
+.ticket-stub>span:first-child{font-size:.78rem;color:var(--muted)}
+.ticket-stub>b{grid-column:1;font-size:.9rem;letter-spacing:.025em}
+.ticket-barcode{grid-column:2;grid-row:1/3;width:clamp(60px,9vw,105px);height:28px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px);opacity:.85}
+.ticket-fold.is-animating{overflow:hidden}
+.motion .ticket-fold[open]:not(.is-closing) .ticket-fold-body{animation:ticket-unfold .32s cubic-bezier(.22,.8,.24,1) both}
+@keyframes ticket-unfold{from{opacity:.5;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover) and (pointer:fine){.ticket-fold>summary:hover{background:color-mix(in srgb,var(--fold-accent) 10%,var(--surface2))}.boarding-route-link:hover{text-decoration-thickness:2px}}
+@media(max-width:700px){.hero .bingbong-watermark{top:auto;bottom:12px;right:10px;width:clamp(90px,27vw,170px);opacity:.42}.boarding-route{grid-template-columns:minmax(0,1fr) minmax(76px,29%);min-height:155px}.boarding-route-copy{padding:14px 12px;gap:6px}.boarding-route-art{padding:6px}.boarding-route-art::before{inset:6px 3px 20px}.boarding-kicker{font-size:.71rem;letter-spacing:.04em}.boarding-route h3{font-size:1.35rem}.ticket-fields dd{font-size:.9rem}.ticket-fold>summary{min-height:60px}}
+@media(max-width:360px){.ticket-fields{grid-template-columns:1fr}.boarding-route{grid-template-columns:minmax(0,1fr) 74px}}
+@media(prefers-reduced-motion:reduce){.ticket-chevron::before,.motion .ticket-fold[open] .ticket-fold-body{animation:none!important;transition:none!important}}
