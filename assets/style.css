@@ -508,3 +508,7 @@ h2{font-size:clamp(2.25rem,5.4vw,4.9rem);line-height:1.1}h3{font-weight:750}
 @media(max-width:700px){.hero .bingbong-watermark{top:auto;bottom:12px;right:10px;width:clamp(90px,27vw,170px);opacity:.42}.boarding-route{grid-template-columns:minmax(0,1fr) minmax(76px,29%);min-height:155px}.boarding-route-copy{padding:14px 12px;gap:6px}.boarding-route-art{padding:6px}.boarding-route-art::before{inset:6px 3px 20px}.boarding-kicker{font-size:.71rem;letter-spacing:.04em}.boarding-route h3{font-size:1.35rem}.ticket-fields dd{font-size:.9rem}.ticket-fold>summary{min-height:60px}}
 @media(max-width:360px){.ticket-fields{grid-template-columns:1fr}.boarding-route{grid-template-columns:minmax(0,1fr) 74px}}
 @media(prefers-reduced-motion:reduce){.ticket-chevron::before,.motion .ticket-fold[open] .ticket-fold-body{animation:none!important;transition:none!important}}
+
+/* v0.6.1: transparent original modpack emblem */
+.logo .brand-icon{display:block;width:48px;height:48px;flex:none;object-fit:contain;filter:drop-shadow(0 1px 2px #0003)}
+@media(max-width:700px){.logo .brand-icon{width:36px;height:36px}}
