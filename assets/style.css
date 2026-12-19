@@ -539,24 +539,40 @@ h2{font-size:clamp(2.25rem,5.4vw,4.9rem);line-height:1.1}h3{font-weight:750}
 .hero-edition-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:15px;font-size:.86rem;font-weight:700;color:var(--ink)}.hero-edition-links a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.pack-cta{padding:14px;gap:12px;margin:16px 0}.pack-cta-copy{flex-basis:100%}.pack-cta-actions{width:100%}.pack-cta-actions .btn{flex:1 1 120px;padding:10px;gap:8px}.hero-edition-links{gap:10px;font-size:.8rem}}
 
-/* v0.6.11: PRO value comparison */
-.pro-value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 24px}
-.pro-value-card{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-top:4px solid var(--ticket-orange);border-radius:var(--radius);color:var(--ink);background:var(--white);min-width:0;box-shadow:0 3px 0 var(--terrain-shadow)}
-.pro-value-card h3{font-size:1.24rem;line-height:1.25}
-.pro-value-card p{font-size:.91rem;line-height:1.55;color:var(--muted);flex:1}
-.pro-value-card a,.compare-info{font-size:.82rem;font-weight:750;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.pro-compare-table th:first-child{width:29%}
-.pro-compare-table th:nth-child(2){width:27%}
-.pro-compare-table th:nth-child(3){width:44%}
-.pro-compare-table .compare-pro-value{display:block;color:var(--ink);font-size:.98rem;font-weight:750;line-height:1.35}
-.pro-compare-table .compare-detail{display:block;margin-top:4px;color:var(--ink);font-size:.84rem;line-height:1.5}
-.pro-compare-table .compare-info{display:inline-block;margin-top:5px}
-.pro-compare-table .compare-unavailable{color:var(--muted);font-size:.86rem}
-.comparison .pro-compare-table .compare-exclusive td:last-child{background:color-mix(in srgb,var(--ticket-orange) 15%,var(--white))}
-.pro-compare-table .compare-metric td{font-weight:750;font-size:1rem}
-.compare-shared{margin:24px 0 14px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);color:var(--ink)}
-.compare-shared h3{font-size:1.22rem;line-height:1.3;margin-bottom:6px}
-.compare-shared p{color:var(--muted);font-size:.91rem;line-height:1.5}
-.compare-shared-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 22px;margin:12px 0 0;padding-left:1.2rem}
-.compare-shared-list li{font-size:.9rem;line-height:1.45}
-@media(max-width:760px){.pro-value-grid{grid-template-columns:1fr;gap:10px}.pro-value-card{padding:15px}.compare-shared{padding:15px}.compare-shared-list{grid-template-columns:1fr}.comparison .pro-compare-table tbody th{width:auto}.comparison .pro-compare-table tbody tr{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}.comparison .pro-compare-table tbody td:last-child{background:color-mix(in srgb,var(--ticket-orange) 11%,var(--white))!important}.pro-compare-table .compare-pro-value{font-size:.88rem}.pro-compare-table .compare-detail{font-size:.8rem}.pro-compare-table .compare-info{font-size:.76rem}}
+/* v0.6.12: compact feature availability matrix */
+.feature-matrix .matrix-table{width:100%;table-layout:fixed;border-collapse:collapse}
+.feature-matrix .matrix-feature-col{width:64%}
+.feature-matrix .matrix-state-col{width:18%}
+.feature-matrix thead th{vertical-align:middle;font-size:1rem}
+.feature-matrix thead th:first-child{width:64%;text-align:left}
+.feature-matrix thead th:not(:first-child){text-align:center}
+.feature-matrix thead th strong,.feature-matrix thead th small{display:block}
+.feature-matrix thead th small{font-size:.78rem;font-weight:650;line-height:1.4;margin-top:2px}
+.feature-matrix .matrix-feature th{font-size:.94rem;line-height:1.45;padding:11px 18px;font-weight:650;text-align:left}
+.feature-matrix .matrix-cell{padding:6px 4px;text-align:center;vertical-align:middle}
+.feature-matrix .matrix-feature td:last-child{background:color-mix(in srgb,var(--ticket-orange) 13%,var(--white))}
+.feature-matrix .matrix-status{display:inline-grid;place-items:center;font-size:1.12rem;font-weight:850;width:29px;height:29px;border-radius:50%;line-height:1}
+.feature-matrix .matrix-yes .matrix-status{color:var(--ticket-positive);background:color-mix(in srgb,var(--ticket-positive) 11%,var(--white))}
+.feature-matrix .matrix-no .matrix-status{color:var(--ticket-negative);font-weight:650;background:transparent}
+.feature-matrix .matrix-group th{padding:10px 18px;background:var(--surface2);color:var(--ink);font-size:.83rem;font-weight:800;border-top:1px solid var(--line)}
+.feature-matrix .matrix-group-pro th{box-shadow:inset 4px 0 0 var(--ticket-orange)}
+.feature-matrix .matrix-group-shared th{box-shadow:inset 4px 0 0 var(--ticket-blue)}
+.matrix-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:760px){
+ .feature-matrix .matrix-table{display:table;width:100%;min-width:0;table-layout:fixed}
+ .feature-matrix .matrix-table tbody{display:table-row-group;width:auto}
+ .feature-matrix .matrix-table thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+ .feature-matrix .matrix-table tbody tr{display:table-row;border:0}
+ .feature-matrix .matrix-table tbody th,.feature-matrix .matrix-table tbody td{display:table-cell;border-bottom:1px solid var(--line);min-width:0}
+ .feature-matrix .matrix-feature-col,.feature-matrix thead th:first-child{width:58%}
+ .feature-matrix .matrix-state-col{width:21%}
+ .feature-matrix thead th{padding:10px 5px;font-size:.83rem}
+ .feature-matrix thead th:first-child{padding-left:10px}
+ .feature-matrix thead th small{font-size:.67rem}
+ .feature-matrix .matrix-feature th{width:auto;padding:9px 10px;font-size:.81rem;line-height:1.35}
+ .feature-matrix .matrix-cell{padding:5px 2px}
+ .feature-matrix tbody td::before,.feature-matrix tbody td:last-child::before{display:none;content:none}
+ .feature-matrix .matrix-feature td:last-child{background:color-mix(in srgb,var(--ticket-orange) 13%,var(--white))!important}
+ .feature-matrix .matrix-status{width:25px;height:25px;font-size:1rem}
+ .feature-matrix .matrix-group th{width:auto;padding:9px 10px;font-size:.76rem}
+}
