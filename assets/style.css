@@ -538,3 +538,25 @@ h2{font-size:clamp(2.25rem,5.4vw,4.9rem);line-height:1.1}h3{font-weight:750}
 .winter-compat .pack-cta{margin:18px 0 0;padding:14px}.winter-compat .pack-cta-actions{width:100%}.winter-compat .pack-cta-actions .btn{flex:1 1 120px}
 .hero-edition-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:15px;font-size:.86rem;font-weight:700;color:var(--ink)}.hero-edition-links a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.pack-cta{padding:14px;gap:12px;margin:16px 0}.pack-cta-copy{flex-basis:100%}.pack-cta-actions{width:100%}.pack-cta-actions .btn{flex:1 1 120px;padding:10px;gap:8px}.hero-edition-links{gap:10px;font-size:.8rem}}
+
+/* v0.6.11: PRO value comparison */
+.pro-value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 24px}
+.pro-value-card{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-top:4px solid var(--ticket-orange);border-radius:var(--radius);color:var(--ink);background:var(--white);min-width:0;box-shadow:0 3px 0 var(--terrain-shadow)}
+.pro-value-card h3{font-size:1.24rem;line-height:1.25}
+.pro-value-card p{font-size:.91rem;line-height:1.55;color:var(--muted);flex:1}
+.pro-value-card a,.compare-info{font-size:.82rem;font-weight:750;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pro-compare-table th:first-child{width:29%}
+.pro-compare-table th:nth-child(2){width:27%}
+.pro-compare-table th:nth-child(3){width:44%}
+.pro-compare-table .compare-pro-value{display:block;color:var(--ink);font-size:.98rem;font-weight:750;line-height:1.35}
+.pro-compare-table .compare-detail{display:block;margin-top:4px;color:var(--ink);font-size:.84rem;line-height:1.5}
+.pro-compare-table .compare-info{display:inline-block;margin-top:5px}
+.pro-compare-table .compare-unavailable{color:var(--muted);font-size:.86rem}
+.comparison .pro-compare-table .compare-exclusive td:last-child{background:color-mix(in srgb,var(--ticket-orange) 15%,var(--white))}
+.pro-compare-table .compare-metric td{font-weight:750;font-size:1rem}
+.compare-shared{margin:24px 0 14px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);color:var(--ink)}
+.compare-shared h3{font-size:1.22rem;line-height:1.3;margin-bottom:6px}
+.compare-shared p{color:var(--muted);font-size:.91rem;line-height:1.5}
+.compare-shared-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 22px;margin:12px 0 0;padding-left:1.2rem}
+.compare-shared-list li{font-size:.9rem;line-height:1.45}
+@media(max-width:760px){.pro-value-grid{grid-template-columns:1fr;gap:10px}.pro-value-card{padding:15px}.compare-shared{padding:15px}.compare-shared-list{grid-template-columns:1fr}.comparison .pro-compare-table tbody th{width:auto}.comparison .pro-compare-table tbody tr{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}.comparison .pro-compare-table tbody td:last-child{background:color-mix(in srgb,var(--ticket-orange) 11%,var(--white))!important}.pro-compare-table .compare-pro-value{font-size:.88rem}.pro-compare-table .compare-detail{font-size:.8rem}.pro-compare-table .compare-info{font-size:.76rem}}
