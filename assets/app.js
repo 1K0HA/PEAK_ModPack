@@ -2389,7 +2389,26 @@ const EN = {
   "365 записей во внутриигровом справочнике": "365 entries in the in-game guide",
   "Русификация поддерживаемых меню и зимнего контента": "Localization of supported menus and winter content",
   "Дополнительные исправления стабильности и графические настройки": "Additional stability fixes and graphics configuration",
-  "Авторское исправление быстрых сохранений": "Original quicksave fix"
+  "Авторское исправление быстрых сохранений": "Original quicksave fix",
+  "История обновлений": "Update history",
+  "Версии модпака FREE и PRO — от новых возможностей до исправлений.": "FREE and PRO modpack releases — new capabilities and fixes.",
+  "Текущая версия": "Current release",
+  "Общее": "Both editions",
+  "Адаптация компонентов под PEAK 3.2.0.": "Components adapted for PEAK 3.2.0.",
+  "Обновлено исправление несовместимых быстрых сохранений до 0.0.2.": "The incompatible quicksave fix was updated to 0.0.2.",
+  "FREE": "FREE",
+  "Добавлены видимое содержимое рюкзака, быстрый доступ к нему на Z и оранжевый индикатор FPS.": "Added visible backpack contents, quick backpack access on Z and an orange FPS indicator.",
+  "Состав расширен с 17 до 20 плагинов, не считая отдельного патчера быстрых сохранений.": "Expanded from 17 to 20 plugins, excluding the separate quicksave patcher.",
+  "PRO": "PRO",
+  "Управление комнатой: доступ к обычным функциям без ручного разрешения хоста, обновлена обработка стрим-интерактива (0.0.27).": "Room management: ordinary functions no longer require manual host approval; streaming interactivity handling updated (0.0.27).",
+  "Игровой справочник: добавлена новогодняя вкладка с 16 карточками, всего 365 записей (0.0.11).": "In-game guide: added a New Year tab with 16 cards, 365 entries in total (0.0.11).",
+  "Расширена русификация зимнего контента (0.0.15). Адаптированы исправления стабильности (0.0.12) и переноска товарищей (1.4.4.1).": "Expanded winter localization (0.0.15). Adapted stability fixes (0.0.12) and teammate carrying (1.4.4.1).",
+  "Первый релиз": "Initial release",
+  "Первоначальные комплекты FREE и PRO с подготовленными настройками, инструкциями и исправлениями.": "Initial FREE and PRO packs with preset settings, instructions and fixes.",
+  "17 плагинов: расширенное лобби, позднее подключение, информация о группе, переключение ракурсов и базовые исправления.": "17 plugins: expanded lobby, late joining, team information, camera perspective switching and basic fixes.",
+  "Авторские инструменты управления, защиты и диагностики, игровые механики, расширенные настройки графики и локализация.": "Original management, protection and diagnostic tools, gameplay mechanics, advanced graphics settings and localization.",
+  "Игровой справочник на 349 записей.": "In-game guide with 349 entries.",
+  "Обновления": "Updates"
 };
 (() => {
   'use strict';
