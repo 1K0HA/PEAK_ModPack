@@ -609,3 +609,6 @@ h2{font-size:clamp(2.25rem,5.4vw,4.9rem);line-height:1.1}h3{font-weight:750}
 #changelog .changelog-intro{margin:0}
 .hero-edition-links .hero-changelog-link{font-weight:750;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:1281px){.nav{padding-inline:max(20px,calc((100vw - 1420px)/2))}.nav nav{gap:clamp(7px,.65vw,12px);font-size:.77rem}}
+
+/* Keep a single disclosure indicator in release history. */
+.changelog-summary::after{display:none!important}
