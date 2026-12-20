@@ -830,3 +830,9 @@ html[data-theme] .hero.air-hero h1,html[lang] .hero.air-hero h1,.hero.air-hero h
 .final-cta h2{color:#fff;font-size:clamp(2.3rem,5vw,4.1rem)}
 .final-cta .fineprint,.final-cta p,.final-cta .text-link{color:#e5f0f9}
 @media(prefers-reduced-motion:reduce){.air-hero *,.airline-ticket *{animation:none!important;transition:none!important}}
+
+/* v0.7.1: readable theme and language controls in both palettes */
+.nav .site-controls .segment{background:var(--surface2);color:var(--nav-ink);border-color:var(--nav-border)}
+.nav .site-controls .segment-face{color:var(--nav-ink)}
+.nav .site-controls .segment-option input:checked+.segment-face{color:var(--ticket-on-blue)}
+.hero.air-hero::after{display:none}
