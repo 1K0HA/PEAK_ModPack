@@ -2,7 +2,7 @@ const CONFIG = Object.freeze({
   proPrice: 9.99,
   currency: 'USD',
   buyUrl: 'https://t.me/Ik0na_tgc?direct',
-  freeUrl: 'https://t.me/Ik0na_tgc/238',
+  freeUrl: 'https://t.me/Ik0na_tgc/348',
   freeDirect: true,
   telegramUrl: 'https://t.me/Ik0na_tgc',
   art: {
@@ -2483,7 +2483,17 @@ const EN = {
   "Порядок обновления": "Update instructions",
   "Что делать, если в PEAK уже стоят другие моды?": "What if PEAK already has other mods?",
   "Рекомендуется чистая переустановка игры с проверкой оставшихся файлов сторонних модов. После этого установите одну редакцию модпака.": "A clean reinstall of the game is recommended, including checking for leftover third-party mod files. Then install one edition of the modpack.",
-  "Порядок чистой установки": "Clean installation instructions"
+  "Порядок чистой установки": "Clean installation instructions",
+  "Твой маршрут к вершине.": "Your route to the summit.",
+  "Отправление": "Departure",
+  "Выберите редакцию": "Choose your edition",
+  "Базовый маршрут": "Basic route",
+  "Посадочный талон": "Boarding pass",
+  "Полная экспедиция": "Full expedition",
+  "Зимнее событие доступно в обеих редакциях. Для полноценной зимней игры всем участникам нужен совместимый зимний мод.": "The winter event is available in both editions. All participants need a compatible winter mod for the full winter experience.",
+  "Инструкция по включению": "Activation guide",
+  "РАЗРАБОТКИ 1K0HA": "DEVELOPED BY 1K0HA",
+  "СЕЗОННОЕ СОБЫТИЕ": "SEASONAL EVENT"
 };
 (() => {
   'use strict';

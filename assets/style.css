@@ -657,3 +657,176 @@ h2{font-size:clamp(2.25rem,5.4vw,4.9rem);line-height:1.1}h3{font-weight:750}
 .hero-edition-links .hero-install-link,.changelog-install-link{font-weight:750;text-decoration:underline;text-underline-offset:4px}
 .changelog-install-link{display:inline-block;margin-top:3px;color:var(--accent-link)}
 @media(max-width:760px){.install-guide-grid{grid-template-columns:minmax(0,1fr);gap:10px}.install-panel p,.install-panel li,.install-alert p{font-size:.9rem}.install-alert{padding:12px}.install-guide .section-head{margin-bottom:12px}}
+
+/* v0.7.0 — Bing Bong Air: expedition travel design */
+:root{
+ --canvas:#f2f6f8;--white:#fff;--ink:#122d42;--muted:#476071;--line:#b9ceda;
+ --surface2:#e9f1f5;--surface3:#dce9ef;--accent-link:#17527e;--subtle:#476071;
+ --nav-bg:#f6fafc;--nav-ink:#122d42;--nav-muted:#476071;--nav-border:#b9ceda;--nav-hover:#e5eff4;
+ --ticket-blue:#164775;--ticket-orange:#f5a34d;--ticket-dark:#102b46;--ticket-on-blue:#fff;--ticket-on-orange:#182f42;
+ --ticket-ghost:#fff;--ticket-ghost-ink:#12354f;--ticket-code:#164775;--ticket-shadow:#153c5815;
+ --section-surface:#e3edf2;--section-ink:#122d42;--section-muted:#476071;--section-card:#fff;--section-link:#17527e;
+ --air-hero-accent:#164775;--air-glass:#f6fafcf0;--air-shadow:0 14px 38px #102b4614;
+ --winter-base:#eaf4fa;--winter-card:#fff;--winter-edge:#b9ceda;--winter-ink:#122d42;--winter-muted:#476071;
+ --max:1280px;scroll-padding-top:124px
+}
+html[data-theme=dark]{
+ --canvas:#101c28;--white:#182a3a;--ink:#f0f6fa;--muted:#b9cbd7;--line:#405a70;
+ --surface2:#20364a;--surface3:#294258;--accent-link:#a0d7ff;--subtle:#b9cbd7;
+ --nav-bg:#142535;--nav-ink:#f0f6fa;--nav-muted:#b9cbd7;--nav-border:#405a70;--nav-hover:#294258;
+ --ticket-blue:#245d8d;--ticket-orange:#ffb269;--ticket-dark:#102537;--ticket-on-blue:#fff;--ticket-on-orange:#172c40;
+ --ticket-ghost:#233a50;--ticket-ghost-ink:#f0f6fa;--ticket-code:#a0d7ff;--ticket-shadow:#0003;
+ --section-surface:#142535;--section-ink:#f0f6fa;--section-muted:#b9cbd7;--section-card:#182a3a;--section-link:#a0d7ff;
+ --air-hero-accent:#a0d7ff;--air-glass:#142535ed;--air-shadow:0 14px 38px #0003;
+ --winter-base:#142c3f;--winter-card:#20364a;--winter-edge:#405a70;--winter-ink:#f0f6fa;--winter-muted:#b9cbd7
+}
+@media(prefers-color-scheme:dark){html[data-theme=system]{
+ --canvas:#101c28;--white:#182a3a;--ink:#f0f6fa;--muted:#b9cbd7;--line:#405a70;
+ --surface2:#20364a;--surface3:#294258;--accent-link:#a0d7ff;--subtle:#b9cbd7;
+ --nav-bg:#142535;--nav-ink:#f0f6fa;--nav-muted:#b9cbd7;--nav-border:#405a70;--nav-hover:#294258;
+ --ticket-blue:#245d8d;--ticket-orange:#ffb269;--ticket-dark:#102537;--ticket-on-blue:#fff;--ticket-on-orange:#172c40;
+ --ticket-ghost:#233a50;--ticket-ghost-ink:#f0f6fa;--ticket-code:#a0d7ff;--ticket-shadow:#0003;
+ --section-surface:#142535;--section-ink:#f0f6fa;--section-muted:#b9cbd7;--section-card:#182a3a;--section-link:#a0d7ff;
+ --air-hero-accent:#a0d7ff;--air-glass:#142535ed;--air-shadow:0 14px 38px #0003;
+ --winter-base:#142c3f;--winter-card:#20364a;--winter-edge:#405a70;--winter-ink:#f0f6fa;--winter-muted:#b9cbd7
+}}
+html[data-theme],body{background:var(--canvas)}
+.wrap{width:calc(100% - 64px);max-width:var(--max)}
+.section{padding-block:clamp(48px,6vw,88px)}
+.section-head{gap:10px;margin-bottom:clamp(20px,3vw,32px)}
+.section-head h2{font-size:clamp(2rem,4.5vw,3.7rem);letter-spacing:-.045em;line-height:1.08}
+.section-head>p:last-child{font-size:clamp(.95rem,1.3vw,1.08rem);line-height:1.65}
+.nav{background:var(--nav-bg);box-shadow:0 3px 20px var(--ticket-shadow);border-bottom:1px solid var(--nav-border);gap:12px;padding-inline:max(24px,calc((100vw - var(--max))/2))}
+@supports(backdrop-filter:blur(20px)){.nav{background:var(--air-glass);backdrop-filter:blur(20px) saturate(125%)}}
+.nav .nav-cta{border-radius:10px;box-shadow:none}
+.nav nav a{border-radius:7px}
+@media(min-width:1181px){
+ .nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;gap:8px 18px;align-items:center;padding-block:10px 7px}
+ .nav .logo{grid-column:1;grid-row:1;justify-self:start}
+ .nav .site-controls{grid-column:2;grid-row:1}
+ .nav .nav-cta{grid-column:3;grid-row:1}
+ .nav .nav-toggle{display:none!important}
+ .nav nav,.nav nav.open{grid-column:1/-1;grid-row:2;display:flex!important;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:2px 8px;width:100%;max-height:none;overflow:visible;border-top:1px solid var(--nav-border);padding-top:5px;font-size:.82rem}
+ .nav nav a{padding:6px 7px;min-height:34px;border:0;display:flex;white-space:nowrap}
+}
+@media(max-width:1180px){:root,html[data-theme]{scroll-padding-top:92px}.nav nav.open{overflow-y:auto;max-height:calc(100dvh - 100px)}}
+@media(max-width:700px){.wrap{width:calc(100% - 28px)}.nav{padding-inline:14px}.nav nav.open{max-height:calc(100dvh - 115px);overflow-y:auto}}
+/* The hero is now a split flight-booking layout rather than a billboard. */
+.hero.air-hero,html[data-theme] .hero.air-hero{display:block;min-height:0;padding:clamp(28px,4.5vw,62px) 0 clamp(30px,4.5vw,60px);background:var(--canvas);border:0;color:var(--ink);overflow:visible;isolation:auto}
+.air-hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"intro scene" "booking scene";align-items:start;gap:24px clamp(24px,4vw,64px)}
+.air-intro{grid-area:intro;min-width:0;padding-top:12px}
+.air-brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:.88rem;letter-spacing:.12em;color:var(--air-hero-accent);margin-bottom:clamp(17px,2vw,26px);white-space:nowrap}
+.air-brand-rule{height:17px;width:1px;background:var(--line);flex:none}
+.air-brand-owner{font-size:.78rem;color:var(--muted);letter-spacing:.05em}
+.air-wing{display:inline-block;width:28px;height:22px;position:relative;flex:none;transform:skewX(-25deg);background:var(--air-hero-accent);border-radius:4px 11px 4px 4px}
+.air-wing::after{content:"";position:absolute;inset:7px 0 0 10px;background:var(--ticket-orange);border-radius:3px 0 4px 0}
+.air-version{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.74rem;letter-spacing:.045em;padding:6px 11px;border-radius:100px;background:var(--surface2);border:1px solid var(--line);color:var(--ink);max-width:100%;line-height:1.4}
+.air-version-dot{width:8px;height:8px;flex:none;background:var(--ticket-positive);border-radius:50%}
+html[data-theme] .hero.air-hero h1,html[lang] .hero.air-hero h1,.hero.air-hero h1{font-size:clamp(3.4rem,6.7vw,6.3rem);line-height:.96;letter-spacing:-.065em;margin:20px 0 14px;color:var(--ink);text-shadow:none;font-weight:900}
+.hero.air-hero h1 em,html[data-theme] .hero.air-hero h1 em{display:block;color:var(--air-hero-accent);font-style:normal;letter-spacing:-.06em}
+.air-tagline{font-size:clamp(1.2rem,2vw,1.7rem);font-weight:750;letter-spacing:-.035em;margin:0 0 12px;line-height:1.3}
+.hero.air-hero .hero-copy{font-size:clamp(.95rem,1.2vw,1.08rem);line-height:1.65;font-weight:450;color:var(--muted);max-width:55ch;margin:0}
+.air-scene{grid-area:scene;align-self:stretch;position:relative;min-height:450px;border-radius:26px;overflow:hidden;isolation:isolate;background:var(--surface2);box-shadow:var(--air-shadow);border:1px solid var(--line)}
+.air-scene>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:64% 50%;display:block;max-width:none}
+.air-window-shade{position:absolute;inset:0;background:linear-gradient(0deg,#0b253978,transparent 48%);pointer-events:none}
+.air-route{position:absolute;inset:auto 18px 18px;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(36px,.8fr) minmax(0,1fr);align-items:center;gap:14px;background:#102b46f5;color:#fff;border:1px solid #ffffff60;border-radius:17px;padding:17px 20px;box-shadow:0 10px 25px #0a203750}
+@supports(backdrop-filter:blur(16px)){.air-route{backdrop-filter:blur(16px) saturate(140%);background:#102b46de}}
+.air-route>div:last-child{text-align:right}
+.air-route>div>span:not(.air-route-plane){font-size:.75rem;font-weight:650;color:#d9ebf7}
+.air-route strong{display:block;font-size:clamp(1.15rem,2.25vw,1.9rem);font-weight:800;line-height:1.2;letter-spacing:-.035em;overflow-wrap:anywhere}
+.air-route-line{display:flex;align-items:center;gap:5px;color:#ffc37d}
+.air-route-line>span:not(.air-route-plane){height:1px;flex:1;border-top:2px dashed #bfd7e7}
+.air-route-plane{font-size:1.4rem;transform:rotate(3deg);line-height:1}
+.air-booking{grid-area:booking;min-width:0;align-self:start}
+.air-booking-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn,html[data-theme] .btn{min-height:48px;padding:11px 17px;border:1px solid var(--line);border-radius:11px;box-shadow:0 4px 12px var(--ticket-shadow);gap:12px;line-height:1.3}
+.btn:hover,html[data-theme] .btn:hover{box-shadow:0 8px 18px var(--ticket-shadow);transform:translateY(-2px)}
+.btn:active,html[data-theme] .btn:active{transform:translateY(1px);box-shadow:none}
+.btn.primary,html[data-theme] .btn.primary{border-color:transparent}
+.btn.dark,html[data-theme] .btn.dark{border-color:transparent}
+.air-booking .hero-edition-links{display:flex;flex-wrap:wrap;gap:7px 16px;align-items:center;margin:17px 0 0;color:var(--muted)}
+.air-booking .hero-edition-links a{font-size:.84rem;font-weight:650;color:var(--accent-link);text-decoration:underline;text-underline-offset:3px;line-height:1.6}
+@media(max-width:860px){
+ .air-hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "scene" "booking";gap:18px}
+ .air-intro{padding:0}
+ .air-scene{min-height:0;aspect-ratio:1.72;border-radius:21px}
+ .air-scene>img{object-position:center}
+ html[data-theme] .hero.air-hero h1,html[lang] .hero.air-hero h1,.hero.air-hero h1{font-size:clamp(3.2rem,10vw,5.7rem);margin:16px 0 12px}
+ .hero.air-hero h1 em{display:inline-block}
+}
+@media(max-width:520px){
+ .hero.air-hero,html[data-theme] .hero.air-hero{padding:23px 0 32px}
+ html[data-theme] .hero.air-hero h1,html[lang] .hero.air-hero h1,.hero.air-hero h1{font-size:clamp(2.8rem,11.4vw,4rem)}
+ .hero.air-hero h1 em{display:block}
+ .air-scene{aspect-ratio:1.18;border-radius:17px}
+ .air-route{inset:auto 9px 9px;padding:10px 11px;gap:8px;border-radius:12px}
+ .air-route>div>span:not(.air-route-plane){font-size:.68rem}
+ .air-route strong{font-size:1.12rem}
+ .air-route-plane{font-size:1.15rem}
+ .air-booking-actions .btn{font-size:.85rem;padding-inline:10px}
+}
+@media(max-width:350px){.air-booking-actions{grid-template-columns:1fr}.air-brand{font-size:.8rem;gap:8px}}
+/* Permanent, fully visible boarding passes. */
+#editions{padding-top:clamp(30px,4vw,52px)}
+#editions .editions{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,30px);align-items:stretch}
+.edition.airline-ticket,html[data-theme] .edition.airline-ticket{--fare-accent:var(--ticket-blue);display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:21px;background:var(--white);box-shadow:var(--air-shadow)}
+.edition.airline-ticket.pro{--fare-accent:var(--ticket-orange)}
+.airline-ticket .ticket-top,html[data-theme] .airline-ticket .ticket-top{padding:13px clamp(15px,2vw,24px);border:0;align-items:center;gap:12px;background:var(--ticket-blue);color:var(--ticket-on-blue)}
+.airline-ticket.pro .ticket-top,html[data-theme] .airline-ticket.pro .ticket-top{background:var(--ticket-orange);color:var(--ticket-on-orange)}
+.airline-ticket .ticket-top::after{display:none}
+.ticket-airline{font-weight:850;letter-spacing:.11em;white-space:nowrap}
+.ticket-service{text-align:right;font-size:.79rem;letter-spacing:.015em;font-weight:700}
+.airline-ticket .edition-body{display:flex;flex-direction:column;flex:1;gap:15px;padding:clamp(15px,2.1vw,25px);min-width:0}
+.ticket-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.ticket-heading>div{min-width:0}
+.ticket-kind{font-size:.72rem;font-weight:750;letter-spacing:.04em;color:var(--muted);line-height:1.4;margin:0 0 5px}
+.airline-ticket .ticket-heading h3{font-size:clamp(2.9rem,5.3vw,4.7rem);line-height:.98;letter-spacing:-.06em;margin:0;font-weight:900;color:var(--ink)}
+.ticket-version{font-size:.79rem;font-weight:650;color:var(--muted);margin-top:5px}
+.airline-ticket .price{font-size:clamp(1.35rem,3vw,2.15rem);font-weight:850;color:var(--air-hero-accent);white-space:nowrap;margin:0;line-height:1.1;letter-spacing:-.04em}
+.airline-ticket.pro .price{color:var(--ink);background:var(--ticket-orange);padding:8px 11px;border-radius:8px;color:var(--ticket-on-orange)}
+.airline-ticket .art-slot{height:auto;min-height:0;max-height:none;aspect-ratio:16/9;margin:0;border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden}
+.airline-ticket .art-slot .image-open,.airline-ticket .art-slot img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.airline-ticket .edition-desc{margin:0;min-height:0;color:var(--muted);font-size:.96rem;line-height:1.6}
+.airline-ticket .mini-metrics{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--surface2)}
+.airline-ticket .mini-metrics>div{padding:12px 15px}
+.airline-ticket .mini-metrics b{font-size:1.85rem;color:var(--ink)}
+.airline-ticket .mini-metrics span{font-size:.78rem}
+.airline-ticket .ticks{margin:0;min-height:0;flex:1;gap:8px;align-content:start}
+.airline-ticket .ticks li{line-height:1.5;font-size:.9rem;min-width:0}
+.ticket-static{position:relative;border-top:2px dashed var(--line);margin:2px calc(-1 * clamp(15px,2.1vw,25px)) 0;padding:14px clamp(15px,2.1vw,25px) 0}
+.ticket-static::before,.ticket-static::after{content:"";position:absolute;top:-11px;width:19px;height:19px;border-radius:50%;background:var(--canvas);border:1px solid var(--line)}
+.ticket-static::before{left:-10px}.ticket-static::after{right:-10px}
+.airline-ticket .ticket-stub{grid-template-columns:minmax(0,.65fr) minmax(0,1fr) minmax(0,1.4fr) 50px;gap:8px;align-items:center;border:0;margin:0;padding:0}
+.ticket-stub>div{min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.3;overflow-wrap:anywhere}
+.ticket-stub>div>span{font-size:.7rem;color:var(--muted)}
+.ticket-stub>div>b{font-size:.84rem;font-weight:750}
+.airline-ticket .ticket-barcode{grid-row:auto;grid-column:auto;width:50px;height:28px;color:var(--muted);opacity:.75}
+.ticket-purchase{display:grid;gap:9px;margin-top:1px}
+.ticket-links{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 15px}
+.airline-ticket .ticket-links .text-link{margin:0;font-size:.82rem;color:var(--accent-link);text-decoration:underline;text-underline-offset:3px}
+.ticket-shared-note{margin:18px 0 0;color:var(--muted);font-size:.91rem;max-width:none}
+.ticket-shared-note a{color:var(--accent-link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#editions .fineprint{margin-top:12px;max-width:none}
+#editions .release-brief{margin-top:20px}
+@media(max-width:860px){#editions .editions{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){
+ .airline-ticket .ticket-top{gap:7px;padding:12px 13px}
+ .ticket-airline{font-size:.72rem;letter-spacing:.05em}
+ .ticket-service{font-size:.72rem}
+ .airline-ticket .ticket-stub{grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1.4fr)}
+ .airline-ticket .ticket-barcode{display:none}
+ .airline-ticket.pro .price{padding:7px 8px}
+}
+/* Secondary areas use a quieter terminal-style system. */
+.dark-section::before,.dark-section::after{display:none}
+.feature,.feature:hover,html[data-theme] .feature,html[data-theme] .feature:hover,.comparison,.winter-note,.install-panel,.changelog-release,.pack-cta{border-radius:14px;box-shadow:0 5px 16px var(--ticket-shadow)}
+.comparison{overflow:hidden}
+.comparison thead th,html[data-theme] .comparison thead th{background:var(--ticket-dark);color:#fff}
+.comparison thead th:last-child,html[data-theme] .comparison thead th:last-child{background:var(--ticket-orange);color:var(--ticket-on-orange)}
+.comparison tbody td:last-child{background:color-mix(in srgb,var(--ticket-orange) 12%,var(--white))}
+.catalog-controls{border-radius:13px}
+.install-alert,.winter-setup-callout{border-left-width:4px}
+.final-cta,html[data-theme] .final-cta{color:#fff;background:#102b46;border-top:4px solid var(--ticket-orange)}
+.final-cta h2{color:#fff;font-size:clamp(2.3rem,5vw,4.1rem)}
+.final-cta .fineprint,.final-cta p,.final-cta .text-link{color:#e5f0f9}
+@media(prefers-reduced-motion:reduce){.air-hero *,.airline-ticket *{animation:none!important;transition:none!important}}
