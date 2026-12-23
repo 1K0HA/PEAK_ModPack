@@ -23,6 +23,10 @@ const CONFIG = Object.freeze({
   }
 });
 const EN = {
+  "Неофициальный фанатский проект. Не связан с PEAK, Landfall Publishing AB и Aggro Crab Games LLC, не одобрен и не спонсируется ими. Часть материалов принадлежит Landfall Publishing и Aggro Crab Games LLC.": "This product is not affiliated with PEAK, Landfall Publishing AB, Aggro Crab Games LLC and is not endorsed or otherwise sponsored by Landfall Publishing AB or Aggro Crab Games LLC. Portions of the materials contained herein are the property of Landfall Publishing and Aggro Crab Games LLC.",
+  "Авторство сторонних компонентов указано в каталоге.": "Third-party component credits are listed in the catalog.",
+  "Условия покупки": "Purchase terms",
+  "Конфиденциальность": "Privacy",
   "Все моды сборок v0.0.2: что делает каждый, как настроить и как отключить.": "Every mod in the v0.0.2 packs: what it does, how to configure it and how to disable it.",
   "Как отключить или настроить любой мод": "How to disable or configure any mod",
   "Отключить или удалить": "Disable or remove",
