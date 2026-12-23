@@ -1,6 +1,12 @@
 const CONFIG = Object.freeze({
   proPrice: 9.99,
   currency: 'USD',
+  // Акция на PRO. Выключить: sale: null. После lastDay обычная цена вернётся сама.
+  sale: {
+    price: 5.99,
+    lastDay: '2027-01-05',
+    utcOffset: '+03:00',
+  },
   buyUrl: 'https://t.me/Ik0na_tgc?direct',
   freeUrl: 'https://t.me/Ik0na_tgc/348',
   freeDirect: true,
@@ -97,6 +103,9 @@ const EN = {
   "ПОЛНАЯ ЭКСПЕДИЦИЯ": "FULL EXPEDITION",
   "Иллюстрация PRO": "PRO edition artwork",
   "Цена в Telegram": "Price on Telegram",
+  "Новогодняя скидка на PRO": "New Year discount on PRO",
+  "Обычная цена:": "Regular price:",
+  "Цена со скидкой:": "Sale price:",
   "В PRO я собрал свои разработки и дополнительные функции для более гибкой игры.": "In PRO, I combined my original mods with additional features for more flexible gameplay.",
   "раздела компонентов": "component entries",
   "описанная настройка": "documented settings",
@@ -2514,7 +2523,28 @@ const EN = {
   const systemDark=matchMedia('(prefers-color-scheme: dark)');
   function applyTheme(value){value=['system','light','dark'].includes(value)?value:'system';root.dataset.theme=value;syncSegment(theme,value);setPref('peak-theme',value);const dark=value==='dark'||value==='system'&&systemDark.matches;$('meta[name="theme-color"]').content=dark?'#101F34':'#F7FBFF';}
   theme.addEventListener('change',()=>applyTheme(segmentValue(theme)));systemDark.addEventListener?.('change',()=>{if(segmentValue(theme)==='system')applyTheme('system');});applyTheme(getPref('peak-theme','system'));
-  function updatePrice(){let price=tr('Цена в Telegram');if(typeof CONFIG.proPrice==='number'&&Number.isFinite(CONFIG.proPrice)&&CONFIG.proPrice>=0){try{price=new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{style:'currency',currency:CONFIG.currency,maximumFractionDigits:2,minimumFractionDigits:0}).format(CONFIG.proPrice);}catch{price=String(CONFIG.proPrice);}}$$('[data-price]').forEach(el=>el.textContent=price);if(CONFIG.freeDirect)$$('[data-free-label]').forEach(a=>{const label=lang==='en'?'Download FREE ':'Скачать FREE ';if(a.firstChild?.nodeType===Node.TEXT_NODE)a.firstChild.data=label;else a.prepend(document.createTextNode(label));});}
+  const isPrice=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0;
+  function formatPrice(value){try{return new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{style:'currency',currency:CONFIG.currency,maximumFractionDigits:2,minimumFractionDigits:0}).format(value);}catch{return String(value);}}
+  // Момент окончания акции: полночь после lastDay. NaN, если акция выключена или заполнена с ошибкой.
+  const saleEnd=(()=>{const sale=CONFIG.sale;if(!sale||!isPrice(sale.price)||!isPrice(CONFIG.proPrice)||sale.price>=CONFIG.proPrice)return NaN;return Date.parse(`${sale.lastDay}T00:00:00${sale.utcOffset}`)+864e5;})();
+  function updatePrice(){
+    const onSale=Date.now()<saleEnd;
+    const current=onSale?CONFIG.sale.price:CONFIG.proPrice;
+    const price=isPrice(current)?formatPrice(current):tr('Цена в Telegram');
+    $$('[data-price]').forEach(el=>el.textContent=price);
+    $$('[data-sale]').forEach(el=>el.hidden=!onSale);
+    if(onSale){
+      const oldPrice=formatPrice(CONFIG.proPrice),percent=`−${Math.floor((1-current/CONFIG.proPrice)*100)}%`;
+      const day=new Intl.DateTimeFormat(lang==='en'?'en-US':'ru-RU',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(`${CONFIG.sale.lastDay}T00:00:00Z`));
+      $$('[data-sale-old]').forEach(el=>el.textContent=oldPrice);
+      $$('[data-sale-percent]').forEach(el=>el.textContent=percent);
+      $$('[data-sale-until]').forEach(el=>el.textContent=lang==='en'?`through ${day}`:`по ${day}`);
+    }
+    if(CONFIG.freeDirect)$$('[data-free-label]').forEach(a=>{const label=lang==='en'?'Download FREE ':'Скачать FREE ';if(a.firstChild?.nodeType===Node.TEXT_NODE)a.firstChild.data=label;else a.prepend(document.createTextNode(label));});
+  }
+  // Открытая вкладка сама вернёт обычную цену (предел setTimeout — около 24 дней).
+  function scheduleSaleEnd(){const left=saleEnd-Date.now();if(left>0)setTimeout(()=>{updatePrice();scheduleSaleEnd();},Math.min(left,2e9));}
+  scheduleSaleEnd();
   function applyLanguage(value){lang=value==='en'?'en':'ru';root.lang=lang;syncSegment(langSelect,lang);setPref('peak-lang',lang);for(const e of textEntries)e.node.data=lang==='en'?e.raw.replace(e.key,()=>EN[e.key]):e.raw;for(const e of attrEntries)e.el.setAttribute(e.attr,lang==='en'?getAttr(e.ru):e.ru);updatePrice();}
   function safeUrl(value) {try {const u = new URL(value, location.href); return ['http:','https:'].includes(u.protocol) ? u.href : null;} catch {return null;}}
   $$('[data-link]').forEach(a => {const url = safeUrl(CONFIG[a.dataset.link]); if(url) a.href = url;});
