@@ -2477,7 +2477,7 @@ const EN = {
   const tr=(ru)=>lang==='en'?(EN[ru]||ru):ru;
   const textEntries=[];const walker=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
   const codeLabels=new Set(["[Секция задаётся модом]\nDeadTimer = 10.0","пусто","ste.route.<путь>.number","ste.route.<путь>.enabled","ste.route.<путь>.action","зависит от маршрута"]);
-  while(walker.nextNode()){const node=walker.currentNode;const raw=node.data,key=raw.trim();if(node.parentElement.closest('script,style,noscript,.original-name')||!/[А-Яа-яЁё]/.test(raw))continue;if(node.parentElement.closest('code,pre')&&!codeLabels.has(key))continue;if(Object.hasOwn(EN,key))textEntries.push({node,raw,key});}
+  while(walker.nextNode()){const node=walker.currentNode;const raw=node.data,key=raw.trim();if(node.parentElement.closest('script,style,noscript,.original-name')||!/[А-Яа-яЁё]/.test(raw))continue;if(node.parentElement.closest('code,pre')&&!codeLabels.has(key))continue;if(Object.hasOwn(EN,key))textEntries.push({node,raw,key,en:key==='Назначение'&&node.parentElement.closest('.air-route,.ticket-stub')?'Destination':EN[key]});}
   const attrEntries=[];for(const el of $$('[aria-label],[placeholder],[data-label],[alt],[title],meta[name=description]'))for(const attr of ['aria-label','placeholder','data-label','alt','title','content']){const ru=el.getAttribute(attr);if(ru&&(/[А-Яа-яЁё]/.test(ru)))attrEntries.push({el,attr,ru});}
   const getAttr=(ru)=>ru.startsWith('Скопировать путь ')?'Copy path '+ru.slice('Скопировать путь '.length):(EN[ru]||ru);
   const root=document.documentElement, theme=$('#site-theme'), langSelect=$('#site-lang');
@@ -2508,7 +2508,7 @@ const EN = {
   // Открытая вкладка сама вернёт обычную цену (предел setTimeout — около 24 дней).
   function scheduleSaleEnd(){const left=saleEnd-Date.now();if(left>0)setTimeout(()=>{updatePrice();scheduleSaleEnd();},Math.min(left,2e9));}
   scheduleSaleEnd();
-  function applyLanguage(value){lang=value==='en'?'en':'ru';root.lang=lang;syncSegment(langSelect,lang);setPref('peak-lang',lang);for(const e of textEntries)e.node.data=lang==='en'?e.raw.replace(e.key,()=>EN[e.key]):e.raw;for(const e of attrEntries)e.el.setAttribute(e.attr,lang==='en'?getAttr(e.ru):e.ru);updatePrice();}
+  function applyLanguage(value){lang=value==='en'?'en':'ru';root.lang=lang;syncSegment(langSelect,lang);setPref('peak-lang',lang);for(const e of textEntries)e.node.data=lang==='en'?e.raw.replace(e.key,()=>e.en):e.raw;for(const e of attrEntries)e.el.setAttribute(e.attr,lang==='en'?getAttr(e.ru):e.ru);updatePrice();}
   function safeUrl(value) {try {const u = new URL(value, location.href); return ['http:','https:'].includes(u.protocol) ? u.href : null;} catch {return null;}}
   $$('[data-link]').forEach(a => {const url = safeUrl(CONFIG[a.dataset.link]); if(url) a.href = url;});
   $$('[data-art]').forEach(slot=>{const path=CONFIG.art[slot.dataset.art];if(!path)return;let img=$('img',slot);if(!img){img=document.createElement('img');img.alt=slot.getAttribute('aria-label')||'';img.decoding='async';img.loading=slot.dataset.art==='hero'?'eager':'lazy';slot.append(img);}img.addEventListener('load',()=>{slot.classList.add('has-art');const label=$('.feature-emblem',slot);if(label)label.hidden=true;});img.addEventListener('error',()=>{img.remove();slot.classList.remove('has-art');const label=$('.feature-emblem',slot);if(label)label.hidden=false;});if(img.getAttribute('src')!==path)img.src=path;});

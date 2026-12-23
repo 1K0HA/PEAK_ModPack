@@ -1,0 +1,39 @@
+/* Детали PEAK поверх основного стиля. Выключить: удалить строку с peak.css в index.html. */
+:root{--ticket-blue:#2e5ce0;--ticket-code:#2447d6;--air-hero-accent:#2447d6;--accent-link:#1f45c4;--pk-paper:#f6f8f3;--pk-paper-ink:#1c2b45;--pk-paper-muted:#56635f;--pk-rule:#b9c3bd;--pk-plane-w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36'%3E%3Cpath fill='white' d='M3 9 10 8l6 7 15-1L20 2l8-1 14 12c9 0 15 3 15 6s-6 5-14 5L28 35l-7-1 9-10-15-1C9 22 6 17 3 9Z'/%3E%3C/svg%3E");--pk-plane:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 36'%3E%3Cpath d='M3 9 10 8l6 7 15-1L20 2l8-1 14 12c9 0 15 3 15 6s-6 5-14 5L28 35l-7-1 9-10-15-1C9 22 6 17 3 9Z'/%3E%3C/svg%3E")}
+html[data-theme=dark]{--ticket-blue:#3560dc;--ticket-code:#a9c0ff;--air-hero-accent:#a9c0ff;--accent-link:#a9c0ff}
+@media(prefers-color-scheme:dark){html[data-theme=system]{--ticket-blue:#3560dc;--ticket-code:#a9c0ff;--air-hero-accent:#a9c0ff;--accent-link:#a9c0ff}}
+
+/* синяя балка терминала */
+.nav{border-top:5px solid var(--ticket-blue)}
+
+/* указатель из аэропорта */
+.air-version{background:#1d1e1b;border-color:#1d1e1b;color:#ffd952;border-radius:5px;padding:8px 13px}
+.air-version-dot{background:#ffd952}
+
+/* маршрут на первом экране: посадочный талон */
+.air-route{background:var(--pk-paper)!important;backdrop-filter:none!important;color:var(--pk-paper-ink);border:0;border-radius:14px;overflow:hidden;padding:54px 24px 24px 74px}
+.air-route::before{content:"Посадочный талон";position:absolute;inset:0 0 auto;height:38px;display:flex;align-items:center;padding-left:58px;font-size:.88rem;font-weight:800;color:#fff;background:var(--pk-plane-w) 20px 50%/27px 17px no-repeat,#2e5ce0}
+html[lang=en] .air-route::before{content:"Boarding pass"}
+.air-route::after{content:"";position:absolute;left:22px;top:52px;bottom:20px;width:30px;background:repeating-linear-gradient(#39423f 0 2px,transparent 2px 4px,#39423f 4px 8px,transparent 8px 9px,#39423f 9px 10px,transparent 10px 13px)}
+.air-route{border-bottom:8px solid #2e5ce0}
+.air-route>div>span:not(.air-route-plane){color:var(--pk-paper-muted)}
+.air-route-line{color:#2e5ce0}.air-route-line>span:not(.air-route-plane){border-color:var(--pk-rule)}
+
+/* билеты */
+.edition.airline-ticket,html[data-theme] .edition.airline-ticket{border-bottom:10px solid var(--fare-accent)}
+.ticket-airline{display:flex;align-items:center;gap:10px}
+.ticket-airline::before{content:"";width:29px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--pk-plane) center/contain no-repeat;mask:var(--pk-plane) center/contain no-repeat}
+.airline-ticket .ticket-heading{padding-bottom:16px;border-bottom:3px solid var(--line)}
+.airline-ticket.free .ticket-heading h3{color:var(--air-hero-accent)}
+.ticket-static{border-top-width:3px;border-top-color:var(--pk-rule)}
+.airline-ticket .ticket-stub{grid-template-columns:minmax(0,.6fr) minmax(0,.9fr) minmax(0,1.3fr) 84px}
+.airline-ticket .ticket-barcode{width:84px;height:38px;color:var(--ink);opacity:.85}
+
+/* таблица сравнения */
+.comparison thead th,html[data-theme] .comparison thead th{background:var(--ticket-blue)}
+.comparison thead th:last-child,html[data-theme] .comparison thead th:last-child{background:var(--ticket-orange)}
+
+@media(max-width:700px){.air-version{padding:7px 11px}.air-route{padding:40px 12px 12px 48px;border-bottom-width:6px}.air-route::before{height:29px;font-size:.76rem;padding-left:46px;background-position:12px 50%;background-size:24px 15px}.air-route::after{left:12px;top:39px;bottom:10px;width:24px}.airline-ticket .ticket-stub{grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1.4fr)}.ticket-airline::before{width:24px;height:15px}.ticket-airline{gap:7px}}
+.edition.airline-ticket.pro,html[data-theme] .edition.airline-ticket.pro{border-bottom-color:var(--ticket-orange)}
+html[data-theme=dark] .air-version{border-color:#6d6640}
+@media(prefers-color-scheme:dark){html[data-theme=system] .air-version{border-color:#6d6640}}
