@@ -1,0 +1,34 @@
+/* Новый год. Выключить: удалить строку с newyear.css в index.html. */
+:root{--ny-flake:#6f9fd0;--ny-red:#c23b35}
+html[data-theme=dark]{--ny-flake:#fff;--ny-red:#ff8a7a}
+@media(prefers-color-scheme:dark){html[data-theme=system]{--ny-flake:#fff;--ny-red:#ff8a7a}}
+
+/* снег */
+body::before,body::after{content:"";position:fixed;left:0;right:0;top:-420px;bottom:0;z-index:60;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(circle 3px at 12% 18%,var(--ny-flake) 60%,transparent),radial-gradient(circle 2px at 47% 63%,var(--ny-flake) 60%,transparent),radial-gradient(circle 2.5px at 81% 35%,var(--ny-flake) 60%,transparent),radial-gradient(circle 1.5px at 66% 88%,var(--ny-flake) 60%,transparent);
+  background-size:420px 420px;animation:ny-snow 24s linear infinite;will-change:transform}
+body::after{opacity:.3;background-position:190px 130px;animation-duration:41s}
+@keyframes ny-snow{to{transform:translateY(420px)}}
+
+/* гирлянда под шапкой */
+.nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;pointer-events:none;
+  background:radial-gradient(ellipse 4px 6px at 18px 10px,#e8564d 90%,transparent),radial-gradient(ellipse 4px 6px at 54px 12px,#f5b83d 90%,transparent),radial-gradient(ellipse 4px 6px at 90px 10px,#3fae7a 90%,transparent),radial-gradient(ellipse 4px 6px at 126px 12px,#4d9be8 90%,transparent),radial-gradient(ellipse 50% 7px at 50% 0,transparent 82%,#2f4a5c 86% 99%,transparent) 0 0/36px 100%;
+  background-size:144px 100%,144px 100%,144px 100%,144px 100%,36px 100%;animation:ny-lights 2.4s steps(1) infinite}
+@keyframes ny-lights{50%{filter:hue-rotate(35deg) brightness(1.25)}}
+
+/* зимний первый экран и штамп */
+.air-scene{background:url(images/winter.webp) 68% center/cover}
+.air-scene>img{opacity:0}
+.air-scene::after{content:"С НОВЫМ\A ГОДОМ\A 2027";white-space:pre;position:absolute;top:18px;right:18px;width:112px;height:112px;display:grid;place-content:center;text-align:center;font-weight:900;font-size:.82rem;line-height:1.35;letter-spacing:.08em;color:#fff;background:#c23b35e6;border:2px dashed #fff;border-radius:50%;box-shadow:0 0 0 6px #c23b35e6;transform:rotate(9deg)}
+html[lang=en] .air-scene::after{content:"HAPPY\A NEW YEAR\A 2027"}
+
+/* снежные шапки на билетах */
+.airline-ticket .ticket-top{position:relative;padding-top:24px!important}
+.airline-ticket .ticket-top::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;pointer-events:none;
+  background:linear-gradient(#fff 0 0) top/100% 5px no-repeat,radial-gradient(circle at 50% 0,#fff 9px,transparent 10px) 0 3px/30px 13px repeat-x,radial-gradient(circle at 50% 0,#fff 7px,transparent 8px) 17px 3px/44px 13px repeat-x}
+
+/* скидка */
+.air-sale strong,.fare-old b{color:var(--ny-red)}
+
+@media(max-width:700px){.air-scene::after{width:82px;height:82px;font-size:.6rem;top:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{display:none}.nav::after{animation:none}}

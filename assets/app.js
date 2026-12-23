@@ -4,7 +4,7 @@ const CONFIG = Object.freeze({
   // Акция на PRO. Выключить: sale: null. После lastDay обычная цена вернётся сама.
   sale: {
     price: 5.99,
-    lastDay: '2027-01-07',
+    lastDay: '2027-01-05',
     utcOffset: '+03:00',
   },
   buyUrl: 'https://t.me/Ik0na_tgc?direct',
