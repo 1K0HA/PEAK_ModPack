@@ -847,3 +847,31 @@ html[data-theme] .hero.air-hero h1,html[lang] .hero.air-hero h1,.hero.air-hero h
 .air-sale strong{font-weight:850}
 .air-sale-price{font-weight:750}
 .air-sale s{margin-left:4px;color:var(--muted);font-weight:500}
+/* Winter guide sections fold; the short answer above them stays visible. */
+.winter-setup-panel>summary{cursor:pointer;padding-right:28px;font-size:clamp(1rem,1.7vw,1.2rem);font-weight:750;line-height:1.35}
+.winter-setup-panel[open]>summary{margin-bottom:12px}
+.winter-setup-grid{align-items:start}
+.winter-setup-panel a{color:var(--accent-link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.changelog-more{display:inline-block;margin-top:10px;font-size:.83rem;font-weight:700;color:var(--accent-link);text-decoration:underline;text-underline-offset:3px}
+.airline-ticket .ticks a{color:var(--accent-link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* Catalog: grouped, compact cards; shared disable/configure help on top. */
+#catalog .section-head{margin-bottom:18px}
+.catalog-help{margin:0 0 14px;border:1px solid var(--line);border-left:5px solid var(--ticket-orange);border-radius:12px;background:var(--white);color:var(--ink)}
+.catalog-help>summary{padding:14px 18px;font-weight:750}
+.catalog-help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;padding:2px 18px 18px;font-size:.92rem;line-height:1.6}
+.catalog-help h3{font-size:1rem;margin:0 0 8px}
+.catalog-help ol{list-style:decimal;padding-left:1.35em;margin:0 0 10px;display:grid;gap:5px}
+.catalog-help p{margin:0 0 10px;color:var(--muted)}
+.catalog-help code{overflow-wrap:anywhere;font-size:.88em;padding:1px 5px;border-radius:4px;background:var(--surface2)}
+.guide .catalog-group{margin:26px 0 8px;font-size:1.12rem;color:var(--ink)}
+.guide .mod{margin:7px 0}
+.guide .mod>summary{grid-template-columns:minmax(0,1fr) 26px;padding:13px 18px}
+.guide .mod .original-name{display:inline}
+.guide .mod .summary-text{margin:3px 0 0}
+.guide .mod .card-tags{margin-top:6px}
+.guide .settings-file{padding:13px 15px 0}
+.guide .settings-file p{font-size:.86rem;margin:10px 0 6px}
+.guide .mod .remove .file-list{margin:8px 0}
+.guide .mod .remove p{font-size:.92rem;line-height:1.6}
+@media(max-width:700px){.catalog-help-grid{grid-template-columns:minmax(0,1fr);padding:0 14px 14px}.catalog-help>summary{padding:13px 14px}.guide .mod>summary{grid-template-columns:minmax(0,1fr) 18px;padding:11px 12px}.guide .mod .summary-text{font-size:.84rem;line-height:1.45}}
+.catalog-panel::before{display:none}
