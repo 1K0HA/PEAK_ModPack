@@ -875,3 +875,36 @@ html[data-theme] .hero.air-hero h1,html[lang] .hero.air-hero h1,.hero.air-hero h
 .guide .mod .remove p{font-size:.92rem;line-height:1.6}
 @media(max-width:700px){.catalog-help-grid{grid-template-columns:minmax(0,1fr);padding:0 14px 14px}.catalog-help>summary{padding:13px 14px}.guide .mod>summary{grid-template-columns:minmax(0,1fr) 18px;padding:11px 12px}.guide .mod .summary-text{font-size:.84rem;line-height:1.45}}
 .catalog-panel::before{display:none}
+/* Field guide: grouped keys, folded presets and changes. */
+#manual .guide-section{padding:22px 0}
+#manual .guide-section>.section-head{display:block;margin-bottom:14px}
+#manual .guide-section>.section-head h3{font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.2;margin:0}
+#manual .guide-section>.section-head p{margin:5px 0 0;color:var(--muted);font-size:.94rem}
+.manual-panel::before{display:none!important}
+.keys-groups,.guide-folds.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.keys-groups{align-items:stretch}
+.key-group{border:1px solid var(--line);border-radius:12px;background:var(--white);padding:14px 18px;min-width:0}
+.key-group h4{margin:0 0 4px;font-size:1rem}
+.key-group ul{list-style:none;margin:0;padding:0}
+.guide .fold-list{list-style:none;padding:0}
+.guide .fold-list a{white-space:nowrap}
+.key-group li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-weight:700;font-size:.92rem;line-height:1.35}
+.key-group li:first-child{border-top:0}
+.key-group small{display:block;color:var(--muted);font-weight:500;font-size:.84rem;overflow-wrap:anywhere}
+.guide .key-caps kbd{overflow-wrap:normal;white-space:nowrap}
+.key-caps{display:flex;flex-wrap:wrap;gap:4px}
+.guide-folds{display:grid;gap:10px}
+#manual .guide-fold{margin:0;padding:0}
+#manual .guide-fold>summary{position:relative;padding:14px 42px 14px 18px;color:var(--ink)}
+.guide-fold>summary strong{display:block;font-size:1.02rem}
+.guide-fold>summary small{display:block;margin-top:2px;color:var(--muted);font-weight:500;font-size:.88rem;line-height:1.45}
+.guide-fold>:not(summary){margin:0 18px 14px}
+.guide-fold>.preset-table{width:calc(100% - 36px)}
+.guide .fold-list li{padding:9px 0;border-top:1px solid var(--line);font-size:.93rem;line-height:1.55}
+#free-presets>.fold-list{margin:0 0 10px;padding:5px 18px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.guide #pro-my-work{max-width:none}
+.guide-fold kbd{margin-left:6px;font-size:.78rem}
+#manual-help{border-bottom:0!important}
+#manual .mini-card p{margin-bottom:0}
+#free-presets>.fold-list li:first-child{border-top:0}
+@media(max-width:700px){#manual .guide-section{padding:16px 0}.keys-groups,.guide-folds.two{grid-template-columns:minmax(0,1fr);gap:8px}.key-group{padding:11px 12px}.key-group li{grid-template-columns:78px minmax(0,1fr);gap:10px;padding:7px 0}.guide .key-caps kbd{padding:4px 7px;font-size:.78rem}#free-presets>.fold-list{padding:3px 12px}#manual .guide-fold>summary{padding:12px 34px 12px 12px}.guide-fold>:not(summary){margin:0 12px 12px}.guide-fold>.preset-table{width:calc(100% - 24px)}}
