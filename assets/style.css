@@ -908,3 +908,9 @@ html[data-theme] .hero.air-hero h1,html[lang] .hero.air-hero h1,.hero.air-hero h
 #manual .mini-card p{margin-bottom:0}
 #free-presets>.fold-list li:first-child{border-top:0}
 @media(max-width:700px){#manual .guide-section{padding:16px 0}.keys-groups,.guide-folds.two{grid-template-columns:minmax(0,1fr);gap:8px}.key-group{padding:11px 12px}.key-group li{grid-template-columns:78px minmax(0,1fr);gap:10px;padding:7px 0}.guide .key-caps kbd{padding:4px 7px;font-size:.78rem}#free-presets>.fold-list{padding:3px 12px}#manual .guide-fold>summary{padding:12px 34px 12px 12px}.guide-fold>:not(summary){margin:0 12px 12px}.guide-fold>.preset-table{width:calc(100% - 24px)}}
+.mod-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;align-items:start;margin:14px 0}
+.mod-shot{margin:0;min-width:0;max-width:640px}
+.mod-shot a{display:block;border-radius:10px;overflow:hidden;background:#31444f;cursor:zoom-in}
+.mod-shot a:focus-visible{outline:3px solid #ed8d5c;outline-offset:2px}
+.mod-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+.mod-shot figcaption{font-size:.85rem;line-height:1.4;color:var(--muted);margin-top:6px}
