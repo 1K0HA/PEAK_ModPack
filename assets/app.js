@@ -23,6 +23,22 @@ const CONFIG = Object.freeze({
   }
 });
 const EN = {
+  "Заказ PRO": "Order PRO",
+  "Закрыть форму заказа": "Close the order form",
+  "Сообщение": "Message",
+  "Промокод, если есть": "Promo code, if you have one",
+  "Проверю промокод и назову итоговую цену в чате.": "I will check the code and confirm the final price in the chat.",
+  "Оформить заказ": "Place order",
+  "Сайт скопирует текст заказа и откроет чат в Telegram. Вставьте текст и отправьте.": "The site copies your order text and opens the Telegram chat. Paste the text and send it.",
+  "Текст заказа": "Order text",
+  "Открыть чат": "Open chat",
+  "Скопировать ещё раз": "Copy again",
+  "Изменить заказ": "Edit order",
+  "Текст скопирован. Вставьте его в чат Telegram и отправьте: без этого я не увижу заказ.": "Text copied. Paste it into the Telegram chat and send it: I won’t see your order until you do.",
+  "Браузер не дал скопировать текст. Выделите его, скопируйте и отправьте в чат Telegram.": "Your browser blocked copying. Select the text, copy it and send it in the Telegram chat.",
+  "Здравствуйте! Хочу купить PEAK ModPack PRO.": "Hello! I would like to buy PEAK ModPack PRO.",
+  "Цена на сайте:": "Price on the site:",
+  "Промокод:": "Promo code:",
   "Неофициальный фанатский проект. Не связан с PEAK, Landfall Publishing AB и Aggro Crab Games LLC, не одобрен и не спонсируется ими. Часть материалов принадлежит Landfall Publishing и Aggro Crab Games LLC.": "This product is not affiliated with PEAK, Landfall Publishing AB, Aggro Crab Games LLC and is not endorsed or otherwise sponsored by Landfall Publishing AB or Aggro Crab Games LLC. Portions of the materials contained herein are the property of Landfall Publishing and Aggro Crab Games LLC.",
   "Авторство сторонних компонентов указано в каталоге.": "Third-party component credits are listed in the catalog.",
   "Условия покупки": "Purchase terms",
@@ -2337,11 +2353,13 @@ const EN = {
   const isPrice=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0;
   function formatPrice(value){try{return new Intl.NumberFormat(lang==='en'?'en-US':'ru-RU',{style:'currency',currency:CONFIG.currency,maximumFractionDigits:2,minimumFractionDigits:0}).format(value);}catch{return String(value);}}
   // Момент окончания акции: полночь после lastDay. NaN, если акция выключена или заполнена с ошибкой.
+  let currentPrice='';
   const saleEnd=(()=>{const sale=CONFIG.sale;if(!sale||!isPrice(sale.price)||!isPrice(CONFIG.proPrice)||sale.price>=CONFIG.proPrice)return NaN;return Date.parse(`${sale.lastDay}T00:00:00${sale.utcOffset}`)+864e5;})();
   function updatePrice(){
     const onSale=Date.now()<saleEnd;
     const current=onSale?CONFIG.sale.price:CONFIG.proPrice;
     const price=isPrice(current)?formatPrice(current):tr('Цена в Telegram');
+    currentPrice=price;
     $$('[data-price]').forEach(el=>el.textContent=price);
     $$('[data-sale]').forEach(el=>el.hidden=!onSale);
     if(onSale){
@@ -2398,6 +2416,43 @@ const EN = {
   $('[data-showcase-close]',showcaseDialog).addEventListener('click',()=>showcaseDialog.close());
   showcaseDialog.addEventListener('click',e=>{if(e.target===showcaseDialog||e.target.closest('.lightbox-stage'))showcaseDialog.close();});
   showcaseDialog.addEventListener('close',()=>{root.classList.remove('lightbox-open');preview.removeAttribute('src');preview.alt='';showcaseTrigger?.focus({preventScroll:true});});
+  // Форма заказа PRO. Ссылка ?direct не умеет передавать текст в чат, поэтому он идёт через буфер обмена.
+  const orderDialog=$('#order-dialog'),orderForm=$('#order-form'),orderDone=$('#order-done');
+  const orderMessage=$('#order-message'),orderPromo=$('#order-promo'),orderText=$('#order-text'),orderOpen=$('#order-open');
+  let orderTrigger,orderDraft='';
+  function fillOrder(){
+    if(orderMessage.value.trim()&&orderMessage.value!==orderDraft)return;
+    orderMessage.value=orderDraft=`${tr('Здравствуйте! Хочу купить PEAK ModPack PRO.')}\n${tr('Цена на сайте:')} ${currentPrice.replace(/\s/g,' ')}`;
+  }
+  function showOrderStep(done){orderForm.hidden=done;orderDone.hidden=!done;}
+  async function copyOrder(){
+    orderText.focus({preventScroll:true});orderText.setSelectionRange(0,orderText.value.length);
+    let ok=false;try{ok=document.execCommand('copy');}catch{}
+    if(!ok)try{await navigator.clipboard.writeText(orderText.value);ok=true;}catch{}
+    $('.order-status',orderDone).textContent=tr(ok?'Текст скопирован. Вставьте его в чат Telegram и отправьте: без этого я не увижу заказ.':'Браузер не дал скопировать текст. Выделите его, скопируйте и отправьте в чат Telegram.');
+    if(ok)orderOpen.focus({preventScroll:true});
+    return ok;
+  }
+  $$('[data-link="buyUrl"]').forEach(link=>{
+    if(link===orderOpen||typeof orderDialog.showModal!=='function')return;
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click',e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();orderTrigger=link;updatePrice();fillOrder();showOrderStep(false);
+      root.classList.add('lightbox-open');orderDialog.showModal();
+    });
+  });
+  orderForm.addEventListener('submit',async e=>{
+    e.preventDefault();fillOrder();
+    const promo=orderPromo.value.trim();
+    orderText.value=orderMessage.value.trim()+(promo?`\n${tr('Промокод:')} ${promo}`:'');
+    showOrderStep(true);
+    if(await copyOrder())orderOpen.click();
+  });
+  $('#order-copy').addEventListener('click',copyOrder);
+  $('#order-back').addEventListener('click',()=>{showOrderStep(false);orderMessage.focus();});
+  $('.order-close',orderDialog).addEventListener('click',()=>orderDialog.close());
+  orderDialog.addEventListener('close',()=>{root.classList.remove('lightbox-open');orderTrigger?.focus({preventScroll:true});});
   const navButton=$('.nav-toggle'),nav=$('#navigation');const closeNav=()=>{navButton.setAttribute('aria-expanded','false');nav.classList.remove('open');};
   navButton.addEventListener('click',()=>{const open=navButton.getAttribute('aria-expanded')!=='true';navButton.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});
   $$('a',nav).forEach(a=>a.addEventListener('click',closeNav));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav();});

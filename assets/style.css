@@ -908,3 +908,24 @@ html[data-theme] .hero.air-hero h1,html[lang] .hero.air-hero h1,.hero.air-hero h
 #manual .mini-card p{margin-bottom:0}
 #free-presets>.fold-list li:first-child{border-top:0}
 @media(max-width:700px){#manual .guide-section{padding:16px 0}.keys-groups,.guide-folds.two{grid-template-columns:minmax(0,1fr);gap:8px}.key-group{padding:11px 12px}.key-group li{grid-template-columns:78px minmax(0,1fr);gap:10px;padding:7px 0}.guide .key-caps kbd{padding:4px 7px;font-size:.78rem}#free-presets>.fold-list{padding:3px 12px}#manual .guide-fold>summary{padding:12px 34px 12px 12px}.guide-fold>:not(summary){margin:0 12px 12px}.guide-fold>.preset-table{width:calc(100% - 24px)}}
+
+/* Форма заказа PRO */
+.order-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:18px;background:var(--white);color:var(--ink);box-shadow:0 18px 70px #0007;overflow:auto;overscroll-behavior:contain}
+.order-dialog[open]{animation:lightbox-in .25s cubic-bezier(.22,.8,.24,1) both}
+.order-dialog::backdrop{background:#070c13b8}
+.order-head{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 22px;background:var(--ticket-orange);color:var(--ticket-on-orange)}
+.order-head h2{margin:0;font-size:1.35rem;line-height:1.2;letter-spacing:-.02em}
+.order-price{margin:0 0 0 auto;white-space:nowrap;font-size:1.15rem}.order-price s{font-size:.9rem;margin-right:4px}
+.order-close{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:10px;background:transparent;color:inherit}
+.order-body{display:grid;gap:8px;padding:18px 22px 22px}.order-body[hidden]{display:none}
+.order-body label{font-weight:700}
+.order-body :is(textarea,input){width:100%;min-height:48px;padding:11px 13px;border:1px solid var(--muted);border-radius:11px;background:var(--canvas);color:var(--ink);font:inherit;font-size:16px;line-height:1.45}
+.order-body textarea{resize:vertical}
+.order-body label:not(:first-child),.order-body .btn{margin-top:8px}
+.order-body :is(textarea,input,.btn):focus-visible,.order-close:focus-visible{outline:3px solid var(--accent-link);outline-offset:2px}
+.order-close:focus-visible{outline-color:currentColor;outline-offset:-4px}
+.order-note{margin:0;font-size:.875rem;line-height:1.45;color:var(--muted)}.order-note a{color:var(--accent-link);text-decoration:underline}
+.order-status{margin:0 0 6px;font-weight:700;line-height:1.45}
+.order-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.order-actions{grid-template-columns:1fr;gap:0}}
+@media(prefers-reduced-motion:reduce){.order-dialog[open]{animation:none}}
