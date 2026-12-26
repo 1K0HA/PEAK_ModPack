@@ -917,3 +917,7 @@ html[data-theme] .hero.air-hero h1,html[lang] .hero.air-hero h1,.hero.air-hero h
 .mod-list{margin:0;padding-left:1.2em}.mod-list li+li{margin-top:6px}
 #installation>.mod-shots{margin-top:18px}
 .install-panel h4{margin:18px 0 6px}
+
+/* v0.9.1: settings tables have three columns */
+.guide .settings .table-scroll th:nth-child(1){width:34%}.guide .settings .table-scroll th:nth-child(2){width:18%}.guide .settings .table-scroll th:nth-child(3){width:48%}
+@media(max-width:700px){.guide .settings .table-scroll td:nth-child(3){grid-column:1/-1;border:0;padding:0;min-height:0}}
