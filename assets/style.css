@@ -914,3 +914,6 @@ html[data-theme] .hero.air-hero h1,html[lang] .hero.air-hero h1,.hero.air-hero h
 .mod-shot a:focus-visible{outline:3px solid #ed8d5c;outline-offset:2px}
 .mod-shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
 .mod-shot figcaption{font-size:.85rem;line-height:1.4;color:var(--muted);margin-top:6px}
+.mod-list{margin:0;padding-left:1.2em}.mod-list li+li{margin-top:6px}
+#installation>.mod-shots{margin-top:18px}
+.install-panel h4{margin:18px 0 6px}
